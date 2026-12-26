@@ -140,9 +140,9 @@ class PortfolioSeeder extends Seeder
                 'position' => 'Freelance Web Developer',
                 'location' => 'Kendari, Sulawesi Tenggara',
                 'employment_type' => 'Freelance',
-                'start_date' => '2026-01-01',
-                'end_date' => '2026-02-28',
-                'is_current' => false,
+                'start_date' => '2022-01-01',
+                'end_date' => null,
+                'is_current' => true,
                 'description' => "Membangun sistem Point of Sale (POS) dan manajemen inventaris berbasis Laravel 12 untuk toko bahan bangunan.\n" .
                     "Mendukung pengelolaan ratusan SKU aktif, pencatatan transaksi harian, dan pemantauan stok secara real-time.",
                 'order' => 3,
