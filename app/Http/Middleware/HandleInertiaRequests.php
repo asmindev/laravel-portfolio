@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\PoTranslationService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -35,10 +36,14 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $poService = app(PoTranslationService::class);
+        $locale = $poService->getLocale($request);
 
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'locale' => $locale,
+            'translations' => fn () => $poService->getTranslations($locale),
             'flash' => fn() => [
                 'type' => session()->has('error')
                     ? 'error'

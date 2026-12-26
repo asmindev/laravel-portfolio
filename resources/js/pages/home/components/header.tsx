@@ -1,45 +1,97 @@
 import { ModeToggle } from '@/components/mode-toggle';
-import { Link } from '@inertiajs/react';
-import { useEffect, useState } from 'react';
+import { SupportedLocale, useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
-
-const links = [
-    { label: 'Karya', href: '#projects' },
-    { label: 'Tentang', href: '#about' },
-    { label: 'Kontak', href: '#contact' },
-];
+import { Link, router } from '@inertiajs/react';
 
 export function Header() {
-    const [scrolled, setScrolled] = useState(false);
+    const { t, locale } = useTranslation();
 
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 20);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
+    const switchLocale = (nextLocale: SupportedLocale) => {
+        if (nextLocale === locale) return;
+        router.post(
+            '/locale',
+            { locale: nextLocale },
+            {
+                preserveScroll: true,
+                preserveState: true,
+            },
+        );
+    };
 
     return (
-        <header
-            className={cn(
-                'fixed top-0 left-0 right-0 z-50 transition-all duration-200',
-                scrolled ? 'bg-background/80 backdrop-blur-sm py-4' : 'py-6',
-            )}
-        >
-            <div className="max-w-5xl mx-auto px-5 flex items-center justify-between">
-                <Link href="/" className="font-serif text-xl text-foreground">
-                    Asmin
-                </Link>
-
-                <div className="flex items-center gap-6">
-                    {links.map((l) => (
-                        <a
-                            key={l.href}
-                            href={l.href}
-                            className="hidden sm:block text-[13px] text-muted-foreground hover:text-foreground transition-colors"
+        <header className="sticky top-0 z-40 w-full border-b border-border/50 bg-background/85 backdrop-blur-md">
+            <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+                <div className="flex items-center gap-10">
+                    <Link
+                        href="/"
+                        className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground sm:text-base"
+                    >
+                        <span
+                            aria-hidden="true"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-sm font-semibold text-background transition-transform duration-200 group-hover:scale-105"
                         >
-                            {l.label}
+                            A
+                        </span>
+                        <span>Asmin</span>
+                    </Link>
+
+                    <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
+                        <a
+                            href="/#about"
+                            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            {t('nav.about', 'Tentang')}
                         </a>
-                    ))}
+                        <a
+                            href="/#projects"
+                            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            {t('nav.projects', 'Proyek')}
+                        </a>
+                        <a
+                            href="/#experience"
+                            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            {t('nav.experience', 'Pengalaman')}
+                        </a>
+                        <a
+                            href="/#skills"
+                            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            {t('nav.skills', 'Keahlian')}
+                        </a>
+                        <a
+                            href="/#contact"
+                            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            {t('nav.contact', 'Kontak')}
+                        </a>
+                    </nav>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                    <div
+                        role="group"
+                        aria-label="Language switcher"
+                        className="inline-flex items-center rounded-full border border-border bg-muted/50 p-0.5 text-[11px] font-medium"
+                    >
+                        {(['id', 'en'] as SupportedLocale[]).map((code) => (
+                            <button
+                                key={code}
+                                type="button"
+                                onClick={() => switchLocale(code)}
+                                className={cn(
+                                    'rounded-full px-2.5 py-1 uppercase transition-colors',
+                                    locale === code
+                                        ? 'bg-background text-foreground shadow-2xs'
+                                        : 'text-muted-foreground hover:text-foreground',
+                                )}
+                            >
+                                {code}
+                            </button>
+                        ))}
+                    </div>
+
                     <ModeToggle />
                 </div>
             </div>

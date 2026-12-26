@@ -1,0 +1,275 @@
+# Indonesian Translations for Asmin Portfolio
+msgid ""
+msgstr ""
+"Project-Id-Version: laravel-portfolio\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Navigation
+msgid "nav.about"
+msgstr "Tentang"
+
+msgid "nav.experience"
+msgstr "Pengalaman"
+
+msgid "nav.skills"
+msgstr "Keahlian"
+
+msgid "nav.projects"
+msgstr "Proyek"
+
+msgid "nav.contact"
+msgstr "Kontak"
+
+# Hero
+msgid "hero.badge"
+msgstr "Odoo Developer & Fullstack Engineer"
+
+msgid "hero.title"
+msgstr "Membangun sistem bisnis & aplikasi web yang rapi, cepat, dan mudah digunakan."
+
+msgid "hero.subtitle"
+msgstr "Saya Asmin, software engineer di Kendari. Sehari-hari mengembangkan modul Odoo ERP di Technoindo serta membangun aplikasi web dan mobile dengan Laravel, React, dan Flutter."
+
+msgid "hero.cta_contact"
+msgstr "Hubungi Saya"
+
+msgid "hero.cta_projects"
+msgstr "Lihat Proyek"
+
+msgid "hero.cta_resume"
+msgstr "Unduh Resume"
+
+# About
+msgid "about.heading"
+msgstr "Tentang Saya"
+
+msgid "about.p1"
+msgstr "Saya fokus menerjemahkan kebutuhan operasional bisnis menjadi perangkat lunak yang terstruktur dan andal. Di Technoindo, saya menangani implementasi serta kustomisasi Odoo ERP secara langsung bersama klien di sektor ritel, maritim, logistik, dan distribusi."
+
+msgid "about.p2"
+msgstr "Di luar ekosistem ERP, saya membangun aplikasi web fullstack menggunakan Laravel, React, dan TypeScript, serta aplikasi mobile dengan Flutter—mulai dari perancangan database, API, hingga antarmuka yang nyaman dipakai pengguna."
+
+msgid "about.location_label"
+msgstr "Lokasi"
+
+msgid "about.location_value"
+msgstr "Kendari, Indonesia"
+
+msgid "about.role_label"
+msgstr "Peran Saat Ini"
+
+msgid "about.role_value"
+msgstr "Odoo Developer di Technoindo"
+
+msgid "about.education_label"
+msgstr "Pendidikan"
+
+msgid "about.education_value"
+msgstr "S.T Teknik Informatika, Univ. Halu Oleo"
+
+msgid "about.availability_label"
+msgstr "Ketersediaan"
+
+msgid "about.availability_value"
+msgstr "Terbuka untuk kolaborasi & proyek"
+
+# Experience & Education
+msgid "exp.heading"
+msgstr "Pengalaman Kerja"
+
+msgid "exp.present"
+msgstr "Sekarang"
+
+msgid "exp.1.position"
+msgstr "Odoo Developer"
+
+msgid "exp.1.company"
+msgstr "Technoindo"
+
+msgid "exp.1.type"
+msgstr "Purna Waktu"
+
+msgid "exp.1.summary"
+msgstr ""
+"Menangani implementasi dan kustomisasi Odoo ERP secara end-to-end untuk 4–6 klien aktif di sektor ritel, maritim, dan distribusi.\n"
+"Mengembangkan modul kustom Odoo 17 (POS, Sales, Purchase, Inventory, Accounting) serta 15+ laporan QWeb sesuai kebutuhan operasional.\n"
+"Membangun integrasi REST API antara Odoo dan Laravel untuk proses stock opname real-time guna menggantikan rekap manual."
+
+msgid "exp.2.position"
+msgstr "Fullstack Web Developer"
+
+msgid "exp.2.company"
+msgstr "Technoindo (Proyek Kontrak)"
+
+msgid "exp.2.type"
+msgstr "Kontrak"
+
+msgid "exp.2.summary"
+msgstr ""
+"Merancang dan menyelesaikan sistem operasional kapal Phinisi menggunakan Laravel 12 dan React dalam waktu 30 hari hingga tahap produksi.\n"
+"Menyederhanakan alur antarmuka agar staf operasional lapangan dapat langsung menggunakan sistem tanpa kurva belajar yang rumit."
+
+msgid "exp.3.position"
+msgstr "Freelance Web Developer"
+
+msgid "exp.3.company"
+msgstr "Proyek Independen"
+
+msgid "exp.3.type"
+msgstr "Freelance"
+
+msgid "exp.3.summary"
+msgstr ""
+"Membangun sistem Point of Sale (POS) dan manajemen inventaris berbasis Laravel 12 untuk toko bahan bangunan.\n"
+"Mendukung pengelolaan ratusan SKU aktif, pencatatan transaksi harian, dan pemantauan stok secara real-time."
+
+msgid "edu.heading"
+msgstr "Pendidikan"
+
+msgid "edu.1.degree"
+msgstr "Sarjana Teknik Informatika (S.T)"
+
+msgid "edu.1.desc"
+msgstr "Konsentrasi Rekayasa Perangkat Lunak (IPK 3.67). Skripsi: Optimasi rute distribusi menggunakan Algoritma Genetika dengan Flutter, Flask, dan Laravel."
+
+msgid "edu.2.degree"
+msgstr "SMK Teknik Audio Video"
+
+msgid "edu.2.desc"
+msgstr "Fokus pada dasar elektronika, rangkaian digital, dan sistem audio-video."
+
+# Skills
+msgid "skills.heading"
+msgstr "Keahlian & Teknologi"
+
+msgid "skills.subtitle"
+msgstr "Perangkat lunak dan teknologi yang rutin saya gunakan dalam produksi."
+
+msgid "skills.cat.erp"
+msgstr "ERP & Odoo"
+
+msgid "skills.cat.backend"
+msgstr "Backend & API"
+
+msgid "skills.cat.frontend"
+msgstr "Frontend & Mobile"
+
+msgid "skills.cat.infra"
+msgstr "Database & Infrastruktur"
+
+# Projects
+msgid "projects.heading"
+msgstr "Proyek Pilihan"
+
+msgid "projects.subtitle"
+msgstr "Beberapa sistem ERP, aplikasi web, dan mobile yang pernah saya rancang dan bangun."
+
+msgid "projects.view_all"
+msgstr "Lihat semua proyek"
+
+msgid "projects.detail"
+msgstr "Detail"
+
+msgid "projects.back"
+msgstr "Kembali ke semua proyek"
+
+msgid "projects.back_home"
+msgstr "Kembali ke beranda"
+
+msgid "projects.live"
+msgstr "Kunjungi Situs"
+
+msgid "projects.source"
+msgstr "Kode Sumber"
+
+msgid "projects.all_title"
+msgstr "Semua Proyek"
+
+msgid "projects.all_subtitle"
+msgstr "Kumpulan proyek implementasi Odoo ERP, aplikasi web fullstack, dan pengembangan mobile."
+
+msgid "projects.filter_all"
+msgstr "Semua"
+
+msgid "projects.filter_erp"
+msgstr "ERP & Odoo"
+
+msgid "projects.filter_web"
+msgstr "Web & Mobile"
+
+msgid "projects.empty"
+msgstr "Belum ada proyek pada kategori ini."
+
+msgid "projects.overview"
+msgstr "Ringkasan"
+
+msgid "projects.tech_stack"
+msgstr "Teknologi"
+
+msgid "projects.timeline"
+msgstr "Periode"
+
+# Project Specific Translations
+msgid "project.karya-jaya-retail-pos.title"
+msgstr "Karya Jaya — ERP Ritel & POS"
+
+msgid "project.karya-jaya-retail-pos.description"
+msgstr "Kustomisasi menyeluruh hampir seluruh root modul dan laporan pada Odoo 10 multi-branch, lengkap dengan modul promo, aplikasi web khusus karyawan untuk stock opname, serta optimasi performa agar sistem lebih responsif."
+
+msgid "project.tulus-abadi-sukses-erp.title"
+msgstr "Tulus Abadi Sukses — ERP Multi-Company"
+
+msgid "project.tulus-abadi-sukses-erp.description"
+msgstr "Implementasi dan kustomisasi Odoo 10 multi-company untuk distribusi dan ritel skala besar (serupa arsitektur Karya Jaya), mencakup perancangan ulang database indexing guna mempercepat query dan akses laporan."
+
+msgid "project.colorado-anugrah-bestari-erp.title"
+msgstr "Colorado Anugrah Bestari — ERP Tambang"
+
+msgid "project.colorado-anugrah-bestari-erp.description"
+msgstr "ERP Odoo 17 tambang dari hulu ke hilir dengan fokus pada sisi hulu: produksi mining hingga menjadi stok, REST API untuk aplikasi mobile, dashboard operasional mining, modul HSE & P2H lapangan, serta analytic account plan berbasis shared COA."
+
+msgid "project.simrs-pelita-ibu.title"
+msgstr "SIMRS Pelita Ibu"
+
+msgid "project.simrs-pelita-ibu.description"
+msgstr "Platform SIMRS berbasis Laravel, Inertia, dan React yang mencakup pendaftaran & antrean pasien, rawat inap & manajemen bed, rekam medis elektronik (EMR), farmasi & stok obat, penagihan & penjamin, serta audit akses & break-glass RBAC."
+
+msgid "project.fadhil-indokreatif-erp.title"
+msgstr "Fadhil Indokreatif — ERP Manufaktur"
+
+msgid "project.fadhil-indokreatif-erp.description"
+msgstr "Sistem Odoo 17 multi-company untuk bisnis percetakan dan konstruksi (papan reklame, dll.), berfokus pada kustomisasi Sales Order (SO) dan Manufacturing (MRP) agar alur pemesanan mengikuti operasional lapangan dan pelacakan stok tetap presisi."
+
+msgid "project.safinah-enterprise-erp.title"
+msgstr "Safinah — ERP Expense & Invoice"
+
+msgid "project.safinah-enterprise-erp.description"
+msgstr "Kustomisasi Odoo 12 yang berfokus pada alur reimburse karyawan melalui modul Expense yang terhubung langsung ke Invoice, menyesuaikan flow persetujuan dan pencatatan agar selaras dengan SOP operasional kantor di lapangan."
+
+msgid "project.laravel-campus-repository.title"
+msgstr "Laravel Repository Kampus"
+
+msgid "project.laravel-campus-repository.description"
+msgstr "Aplikasi repositori akademik kampus berbasis Laravel, Inertia, dan React dengan alur tiga peran (Mahasiswa, Dosen, Admin), mencakup unggah karya per bab, antrean review dosen, pencarian publik, dan streaming preview dokumen."
+
+msgid "project.nawacena-primaraya-maintenance.title"
+msgstr "Nawacena & Primaraya — Odoo ERP"
+
+msgid "project.nawacena-primaraya-maintenance.description"
+msgstr "Pemeliharaan berkala dan perbaikan bug pada beberapa modul operasional dan pelaporan Odoo 12 untuk menjaga stabilitas sistem logistik dan transaksi harian."
+
+# Contact & Footer
+msgid "contact.heading"
+msgstr "Mari Berkolaborasi"
+
+msgid "contact.subtitle"
+msgstr "Terbuka untuk diskusi proyek ERP Odoo, pengembangan aplikasi web, atau peluang kerja penuh waktu."
+
+msgid "contact.email_cta"
+msgstr "Kirim Email"
+
+msgid "footer.built_with"
+msgstr "Dibangun dengan Laravel, Inertia.js, dan React."

@@ -1,8 +1,8 @@
-import { FloatingHeader } from '@/pages/home/components/floating-header';
-import { Footer } from '@/pages/home/components/footer';
+import { useTranslation } from '@/hooks/use-translation';
+import { Header } from '@/pages/home/components/header';
+import { getProjectBaseSlug } from '@/pages/home/components/projects';
 import { Head, Link } from '@inertiajs/react';
-import { motion } from 'motion/react';
-import { ArrowLeft, ArrowUpRight, Calendar, ExternalLink, Github } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Github } from 'lucide-react';
 import Markdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 
@@ -59,239 +59,165 @@ function normalizeContent(content: string): string {
         .replace(/\n{3,}/g, '\n\n');
 }
 
+function getCategoryBadge(project: Project): string {
+    const names = (project.technologies || []).map((t) => t.name.toLowerCase());
+    const title = (project.title || '').toLowerCase();
+    if (names.includes('odoo') || title.includes('erp')) return 'ERP · Odoo';
+    if (names.includes('flutter')) return 'Web & Mobile';
+    return 'Fullstack Web';
+}
+
 export default function PortfolioShow({ project }: Props) {
+    const { t, locale } = useTranslation();
+
+    const baseSlug = getProjectBaseSlug(project.slug);
+    const title = t(`project.${baseSlug}.title`, project.title);
+    const description = t(`project.${baseSlug}.description`, project.description || '');
+    const content = project.content ? normalizeContent(project.content) : '';
+    const categoryLabel = getCategoryBadge(project);
+
     const formatDate = (date: string) =>
-        new Date(date).toLocaleDateString('id-ID', {
+        new Date(date).toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-US', {
             month: 'short',
             year: 'numeric',
         });
 
-    const content = project.content ? normalizeContent(project.content) : '';
-
     return (
         <>
-            <Head title={`${project.title} — Asmin`} />
+            <Head title={`${title} — Asmin`} />
 
-            <div className="min-h-screen bg-background text-foreground antialiased selection:bg-olive selection:text-white dark:selection:bg-olive-light dark:selection:text-black">
-                <FloatingHeader />
+            <div className="flex min-h-screen flex-col bg-background text-foreground">
+                <Header />
 
-                {/* Hero / Header */}
-                <article className="pt-32 sm:pt-40 pb-16 sm:pb-24">
-                    <div className="max-w-4xl mx-auto px-5 sm:px-8">
-                        {/* Back link */}
-                        <Link
-                            href={route('portfolio.index')}
-                            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors mb-8 group"
-                        >
-                            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-                            <span>Semua Proyek</span>
-                        </Link>
+                <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 pb-20 sm:px-6 md:py-14">
+                    <Link
+                        href="/portfolio"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                        <ArrowLeft className="h-4 w-4" />
+                        <span>{t('projects.back', 'Kembali ke semua proyek')}</span>
+                    </Link>
 
-                        {/* Title & Metadata */}
-                        <div>
-                            <span className="text-xs font-mono text-gold dark:text-gold-light uppercase tracking-widest block mb-2">
-                                Studi Kasus
-                            </span>
-                            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-foreground leading-[1.08]">
-                                {project.title}
+                    <article className="mt-8">
+                        <header>
+                            <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                                <span className="font-mono font-medium text-foreground/80">
+                                    {categoryLabel}
+                                </span>
+                                {(project.start_date || project.end_date) && (
+                                    <>
+                                        <span>·</span>
+                                        <span className="inline-flex items-center gap-1.5 font-mono">
+                                            <Calendar className="h-3.5 w-3.5" />
+                                            {project.start_date ? formatDate(project.start_date) : ''}
+                                            {project.end_date
+                                                ? ` — ${formatDate(project.end_date)}`
+                                                : ` — ${t('exp.present', 'Sekarang')}`}
+                                        </span>
+                                    </>
+                                )}
+                            </div>
+
+                            <h1 className="mt-3 text-3xl leading-[1.18] font-semibold tracking-tight text-foreground sm:text-4xl">
+                                {title}
                             </h1>
 
-                            <p className="mt-6 font-sans text-base sm:text-lg text-muted-foreground font-light leading-relaxed">
-                                {project.detailed_description || project.description}
-                            </p>
-                        </div>
+                            {description && (
+                                <p className="mt-4 text-base leading-[1.75] text-muted-foreground sm:text-lg">
+                                    {description}
+                                </p>
+                            )}
 
-                        {/* Metadata Bar */}
-                        <div className="mt-8 pt-6 border-t border-border/50 flex flex-wrap items-center justify-between gap-6 text-xs font-mono">
-                            <div className="flex flex-wrap items-center gap-6 text-muted-foreground">
-                                {project.start_date && (
-                                    <div className="flex items-center gap-1.5">
-                                        <Calendar className="w-3.5 h-3.5" />
-                                        <span>
-                                            {formatDate(project.start_date)}
-                                            {project.end_date ? ` — ${formatDate(project.end_date)}` : ' — Sekarang'}
-                                        </span>
-                                    </div>
-                                )}
-                                <span>
-                                    Status: <span className="text-foreground">{project.status === 'completed' ? 'Selesai' : 'Sedang Berjalan'}</span>
-                                </span>
-                            </div>
+                            {/* Horizontal Metadata Strip */}
+                            {(project.technologies?.length > 0 ||
+                                project.project_url ||
+                                project.github_url) && (
+                                <div className="mt-7 flex flex-col justify-between gap-4 border-y border-border/70 py-4 sm:flex-row sm:items-center">
+                                    {project.technologies && project.technologies.length > 0 && (
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {project.technologies.map((tech) => (
+                                                <span
+                                                    key={tech.id}
+                                                    className="rounded-md bg-muted px-2.5 py-1 font-mono text-[11px] text-foreground/90"
+                                                >
+                                                    {tech.name}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
 
-                            {/* Direct External Action Buttons */}
-                            <div className="flex items-center gap-4 uppercase tracking-wider">
-                                {project.demo_url && (
-                                    <a
-                                        href={project.demo_url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 text-foreground hover:text-olive dark:hover:text-olive-light transition-colors font-medium underline underline-offset-4 decoration-border"
-                                    >
-                                        <span>Demo Langsung</span>
-                                        <ExternalLink className="w-3 h-3" />
-                                    </a>
-                                )}
-                                {project.github_url && (
-                                    <a
-                                        href={project.github_url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
-                                    >
-                                        <span>Source Code</span>
-                                        <Github className="w-3 h-3" />
-                                    </a>
-                                )}
-                            </div>
-                        </div>
+                                    {(project.project_url || project.github_url) && (
+                                        <div className="flex shrink-0 items-center gap-3">
+                                            {project.project_url && (
+                                                <a
+                                                    href={project.project_url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-1.5 rounded-lg bg-foreground px-3.5 py-1.5 text-xs font-medium text-background transition-opacity hover:opacity-90"
+                                                >
+                                                    <span>{t('projects.live', 'Kunjungi Situs')}</span>
+                                                    <ArrowUpRight className="h-3.5 w-3.5" />
+                                                </a>
+                                            )}
 
-                        {/* Technologies Tags */}
-                        {project.technologies && project.technologies.length > 0 && (
-                            <div className="mt-6 pt-4 border-t border-border/30 flex flex-wrap gap-2">
-                                {project.technologies.map((tech) => (
-                                    <span
-                                        key={tech.id}
-                                        className="px-3 py-1 rounded-sm text-xs font-mono border border-border/60 bg-secondary/30 text-foreground"
-                                    >
-                                        {tech.name}
-                                    </span>
-                                ))}
-                            </div>
-                        )}
-
-                        {/* Main Thumbnail Showcase */}
-                        {project.thumbnail && (
-                            <div className="mt-12 overflow-hidden rounded-sm border border-border/70 bg-muted aspect-[16/10]">
-                                <img
-                                    src={project.thumbnail}
-                                    alt={project.title}
-                                    className="w-full h-full object-cover object-top"
-                                />
-                            </div>
-                        )}
-
-                        {/* Markdown Content / Architectural Details */}
-                        {content && (
-                            <div className="mt-16 pt-12 border-t border-border/50">
-                                <Markdown
-                                    rehypePlugins={[rehypeRaw]}
-                                    components={{
-                                        h2({ children }) {
-                                            return (
-                                                <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal mt-12 mb-4 pb-2 border-b border-border/40">
-                                                    {children}
-                                                </h2>
-                                            );
-                                        },
-                                        h3({ children }) {
-                                            return (
-                                                <h3 className="font-serif text-xl sm:text-2xl text-foreground font-normal mt-8 mb-3">
-                                                    {children}
-                                                </h3>
-                                            );
-                                        },
-                                        p({ children }) {
-                                            return (
-                                                <p className="font-sans text-[15px] sm:text-base leading-relaxed text-muted-foreground font-light mb-5">
-                                                    {children}
-                                                </p>
-                                            );
-                                        },
-                                        ul({ children }) {
-                                            return (
-                                                <ul className="space-y-2 mb-6 font-sans text-sm text-muted-foreground font-light leading-relaxed pl-1">
-                                                    {children}
-                                                </ul>
-                                            );
-                                        },
-                                        li({ children }) {
-                                            return (
-                                                <li className="flex items-start gap-2.5">
-                                                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-olive dark:bg-olive-light" />
-                                                    <span className="flex-1">{children}</span>
-                                                </li>
-                                            );
-                                        },
-                                        code({ className, children }) {
-                                            const isBlock = className?.includes('language-');
-                                            if (isBlock) {
-                                                return (
-                                                    <div className="my-5 overflow-hidden rounded-sm border border-border/60 bg-secondary/30">
-                                                        <pre className="overflow-x-auto p-4 text-xs font-mono text-foreground leading-relaxed">
-                                                            <code>{children}</code>
-                                                        </pre>
-                                                    </div>
-                                                );
-                                            }
-                                            return (
-                                                <code className="px-1.5 py-0.5 rounded-sm bg-secondary/60 text-xs font-mono text-foreground">
-                                                    {children}
-                                                </code>
-                                            );
-                                        },
-                                        blockquote({ children }) {
-                                            return (
-                                                <blockquote className="my-6 pl-4 border-l-2 border-olive dark:border-olive-light font-serif italic text-lg text-foreground/80">
-                                                    {children}
-                                                </blockquote>
-                                            );
-                                        },
-                                    }}
-                                >
-                                    {content}
-                                </Markdown>
-                            </div>
-                        )}
-
-                        {/* Project Images Gallery */}
-                        {project.images && project.images.length > 0 && (
-                            <div className="mt-16 pt-12 border-t border-border/50">
-                                <h3 className="font-serif text-2xl text-foreground mb-6">
-                                    Dokumentasi Visual
-                                </h3>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                    {project.images.map((img) => (
-                                        <div
-                                            key={img.id}
-                                            className="overflow-hidden rounded-sm border border-border/60 bg-muted"
-                                        >
-                                            <img
-                                                src={img.image_url}
-                                                alt={img.caption || project.title}
-                                                className="w-full h-48 object-cover"
-                                            />
-                                            {img.caption && (
-                                                <p className="p-3 text-xs font-mono text-muted-foreground border-t border-border/30">
-                                                    {img.caption}
-                                                </p>
+                                            {project.github_url && (
+                                                <a
+                                                    href={project.github_url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted/50"
+                                                >
+                                                    <Github className="h-3.5 w-3.5" />
+                                                    <span>{t('projects.source', 'Kode Sumber')}</span>
+                                                </a>
                                             )}
                                         </div>
-                                    ))}
+                                    )}
                                 </div>
+                            )}
+                        </header>
+
+                        {project.detailed_description && (
+                            <div className="mt-8 border-l-2 border-foreground/70 pl-4 text-[15px] leading-[1.75] text-foreground/90">
+                                {project.detailed_description}
                             </div>
                         )}
 
-                        {/* Bottom Back Button */}
-                        <div className="mt-16 pt-10 border-t border-border/40 flex justify-between items-center">
+                        {content && (
+                            <div className="mt-8 text-[15px] leading-[1.8] text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_code]:text-foreground [&_h3]:mt-9 [&_h3]:first:mt-0 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:tracking-tight [&_h3]:text-foreground [&_h4]:mt-5 [&_h4]:text-base [&_h4]:font-semibold [&_h4]:text-foreground [&_li]:ml-4 [&_li]:list-disc [&_p]:mt-3 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:mt-2.5 [&_ul]:space-y-2">
+                                <Markdown rehypePlugins={[rehypeRaw]}>{content}</Markdown>
+                            </div>
+                        )}
+
+                        {/* Bottom Navigation */}
+                        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-border/70 pt-8 sm:flex-row sm:items-center">
                             <Link
-                                href={route('portfolio.index')}
-                                className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
+                                href="/portfolio"
+                                className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                             >
-                                <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-                                <span>Kembali ke Katalog Proyek</span>
+                                <ArrowLeft className="h-4 w-4" />
+                                <span>{t('projects.back', 'Kembali ke semua proyek')}</span>
                             </Link>
 
-                            <Link
-                                href="/"
-                                className="text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
+                            <a
+                                href="/#contact"
+                                className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-opacity hover:opacity-75"
                             >
-                                Beranda ↗
-                            </Link>
+                                <span>{t('contact.heading', 'Mari Berkolaborasi')}</span>
+                                <ArrowRight className="h-4 w-4" />
+                            </a>
                         </div>
-                    </div>
-                </article>
+                    </article>
+                </main>
 
-                <Footer />
+                <footer className="mt-auto bg-foreground py-10 text-background">
+                    <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-xs sm:flex-row sm:items-center sm:px-6">
+                        <p>© {new Date().getFullYear()} Asmin.</p>
+                        <p className="opacity-75">
+                            {t('footer.built_with', 'Dibangun dengan Laravel, Inertia.js, dan React.')}
+                        </p>
+                    </div>
+                </footer>
             </div>
         </>
     );

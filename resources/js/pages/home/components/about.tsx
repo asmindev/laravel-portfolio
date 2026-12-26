@@ -1,66 +1,51 @@
-import { Profile, Skill } from '../types';
+import { useTranslation } from '@/hooks/use-translation';
+import { Profile } from '../types';
 
 interface AboutProps {
     profile: Profile | null;
-    skills?: Skill[];
 }
 
-export function About({ profile, skills = [] }: AboutProps) {
+export function About({ profile }: AboutProps) {
+    const { t } = useTranslation();
+
+    const details = [
+        {
+            label: t('about.role_label', 'Peran Saat Ini'),
+            value: t('about.role_value', 'Odoo Developer di Technoindo'),
+        },
+        {
+            label: t('about.location_label', 'Lokasi'),
+            value: t('about.location_value', profile?.location || 'Kendari, Indonesia'),
+        },
+        {
+            label: t('about.education_label', 'Pendidikan'),
+            value: t('about.education_value', 'S.T Teknik Informatika, Univ. Halu Oleo'),
+        },
+        {
+            label: t('about.availability_label', 'Ketersediaan'),
+            value: t('about.availability_value', 'Terbuka untuk kolaborasi & proyek'),
+        },
+    ];
+
     return (
-        <section id="about" className="py-20 sm:py-28 border-t border-border">
-            <div className="max-w-5xl mx-auto px-5">
-                <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-10">
-                    Tentang saya
-                </h2>
+        <section id="about" className="scroll-mt-16 border-t border-border/80 py-14 md:border-t-0 md:pt-10 md:pb-20">
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {t('about.heading', 'Tentang Saya')}
+            </h2>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-                    <div className="space-y-5 text-muted-foreground text-[15px] leading-relaxed">
-                        <p>
-                            Saya kerja di Technoindo sebagai developer Odoo. Sehari-hari
-                            custom modul — POS, Sales, Inventory, Accounting — buat klien
-                            ritel, maritim, dan distribusi. Biasanya pegang 4–6 klien jalan bareng.
-                        </p>
-                        <p>
-                            Di luar Odoo, saya bikin web dan mobile sendiri dari nol.
-                            Laravel + React buat web, Flutter buat mobile, Python kalau
-                            butuh backend yang enteng. Satu proyek saya pegang sendiri,
-                            dari database sampai jadi.
-                        </p>
-                    </div>
-
-                    <div>
-                        <h3 className="text-sm text-foreground font-medium mb-4">
-                            Tools &amp; teknologi
-                        </h3>
-                        <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
-                            {(skills.length > 0
-                                ? skills.map((s) => s.name)
-                                : [
-                                      'Odoo 16/17',
-                                      'Python',
-                                      'PostgreSQL',
-                                      'Laravel',
-                                      'React',
-                                      'Inertia.js',
-                                      'TypeScript',
-                                      'Tailwind CSS',
-                                      'Flutter',
-                                      'Flask',
-                                      'FastAPI',
-                                      'Docker',
-                                      'Linux',
-                                      'Nginx',
-                                      'Git',
-                                  ]
-                            ).map((name, i) => (
-                                <span key={i} className="py-1">
-                                    {name}
-                                </span>
-                            ))}
-                        </div>
-                    </div>
-                </div>
+            <div className="mt-6 space-y-4 text-[15px] leading-[1.8] text-muted-foreground sm:text-base">
+                <p>{t('about.p1')}</p>
+                <p>{t('about.p2')}</p>
             </div>
+
+            <dl className="mt-8 grid gap-x-8 gap-y-5 border-t border-border/60 pt-7 text-sm sm:grid-cols-2">
+                {details.map((item) => (
+                    <div key={item.label} className="border-l-2 border-border pl-3.5">
+                        <dt className="text-xs text-muted-foreground">{item.label}</dt>
+                        <dd className="mt-0.5 font-medium text-foreground">{item.value}</dd>
+                    </div>
+                ))}
+            </dl>
         </section>
     );
 }

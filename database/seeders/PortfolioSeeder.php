@@ -64,14 +64,14 @@ class PortfolioSeeder extends Seeder
             Profile::updateOrCreate(
                 ['user_id' => $user->id],
                 [
-                    'full_name' => 'ASMIN',
-                    'title' => 'Developer Odoo · Web Fullstack',
-                    'tagline' => 'Developer Odoo & fullstack. Bikin sistem yang langsung kepake.',
-                    'bio' => 'Saya Asmin, developer Odoo di Technoindo, Kendari. Sehari-hari custom modul Odoo — POS, Sales, Inventory, Accounting — buat klien ritel, maritim, dan distribusi. Di luar itu saya bikin web pakai Laravel + React dan mobile pakai Flutter. Satu proyek saya pegang sendiri, dari database sampai jadi.',
+                    'full_name' => 'Asmin',
+                    'title' => 'Odoo Developer · Fullstack Engineer',
+                    'tagline' => 'Membangun sistem bisnis & aplikasi web yang rapi, cepat, dan mudah digunakan.',
+                    'bio' => 'Saya Asmin, software engineer di Kendari. Sehari-hari mengembangkan modul Odoo ERP di Technoindo serta membangun aplikasi web dan mobile dengan Laravel, React, dan Flutter.',
                     'location' => 'Kendari, Sulawesi Tenggara, Indonesia',
                     'phone' => '+62 812-4287-3775',
                     'email' => $user->email,
-                    'profile_image' => 'https://ui-avatars.com/api/?name=Asmin&background=random',
+                    'profile_image' => null,
                     'resume_url' => '/resume/preview',
                 ]
             );
@@ -81,7 +81,7 @@ class PortfolioSeeder extends Seeder
             Education::create([
                 'user_id' => $user->id,
                 'institution' => 'Universitas Halu Oleo',
-                'degree' => 'Sarjana Teknik Informatika (S.Kom)',
+                'degree' => 'Sarjana Teknik Informatika (S.T)',
                 'field_of_study' => 'Teknik Informatika',
                 'start_date' => '2021-09-01',
                 'end_date' => '2026-01-31',
@@ -106,47 +106,45 @@ class PortfolioSeeder extends Seeder
             Experience::create([
                 'user_id' => $user->id,
                 'company_name' => 'Technoindo',
-                'position' => 'Developer Odoo',
+                'position' => 'Odoo Developer',
                 'location' => 'Kendari, Sulawesi Tenggara',
                 'employment_type' => 'Purna Waktu',
                 'start_date' => '2024-09-01',
                 'end_date' => null,
                 'is_current' => true,
                 'company_url' => 'https://technoindo.com',
-                'description' => "Developer Odoo di Technoindo. Pegang klien langsung — dari kebutuhan, custom modul, sampai live.\n\n" .
-                    "• Pegang 4–6 klien bareng di ritel, maritim, dan distribusi.\n" .
-                    "• Custom modul Odoo 17: POS, Sales, Purchase, Inventory, Accounting. Bikin 15+ laporan QWeb sesuai maunya klien.\n" .
-                    "• Integrasi Odoo + Laravel via REST API buat stock opname — gantiin rekap Excel manual.",
+                'description' => "Menangani implementasi dan kustomisasi Odoo ERP secara end-to-end untuk 4–6 klien aktif di sektor ritel, maritim, dan distribusi.\n" .
+                    "Mengembangkan modul kustom Odoo 17 (POS, Sales, Purchase, Inventory, Accounting) serta 15+ laporan QWeb sesuai kebutuhan operasional.\n" .
+                    "Membangun integrasi REST API antara Odoo dan Laravel untuk proses stock opname real-time guna menggantikan rekap manual.",
                 'order' => 1,
             ]);
 
             Experience::create([
                 'user_id' => $user->id,
                 'company_name' => 'Technoindo',
-                'position' => 'Developer Web Fullstack',
-                'location' => 'Kendari, Sulawesi Tenggara (Berbasis Proyek)',
+                'position' => 'Fullstack Web Developer',
+                'location' => 'Kendari, Sulawesi Tenggara',
                 'employment_type' => 'Kontrak',
                 'start_date' => '2025-12-01',
                 'end_date' => '2026-01-31',
                 'is_current' => false,
                 'company_url' => 'https://technoindo.com',
-                'description' => "Proyek kontrak — bikin sistem operasional kapal Phinisi sampai live.\n\n" .
-                    "• Fullstack Laravel 12 + React, dari database sampai deploy, dikerjain sendiri 30 hari.\n" .
-                    "• UI dibikin simpel biar staf operasional langsung bisa pakai.",
+                'description' => "Merancang dan menyelesaikan sistem operasional kapal Phinisi menggunakan Laravel 12 dan React dalam waktu 30 hari hingga tahap produksi.\n" .
+                    "Menyederhanakan alur antarmuka agar staf operasional lapangan dapat langsung menggunakan sistem tanpa kurva belajar yang rumit.",
                 'order' => 2,
             ]);
 
             Experience::create([
                 'user_id' => $user->id,
                 'company_name' => 'Proyek Independen',
-                'position' => 'Developer Web Lepas (Freelance)',
+                'position' => 'Freelance Web Developer',
                 'location' => 'Kendari, Sulawesi Tenggara',
                 'employment_type' => 'Freelance',
                 'start_date' => '2026-01-01',
                 'end_date' => '2026-02-28',
                 'is_current' => false,
-                'description' => "Bikin sistem POS + inventaris buat toko bahan bangunan.\n\n" .
-                    "• Laravel 12, ratusan SKU, stok real-time, transaksi harian jalan.",
+                'description' => "Membangun sistem Point of Sale (POS) dan manajemen inventaris berbasis Laravel 12 untuk toko bahan bangunan.\n" .
+                    "Mendukung pengelolaan ratusan SKU aktif, pencatatan transaksi harian, dan pemantauan stok secara real-time.",
                 'order' => 3,
             ]);
 
@@ -185,160 +183,96 @@ class PortfolioSeeder extends Seeder
             Project::where('user_id', $user->id)->delete();
             $projects = [
                 [
-                    'title' => 'Raja Ikan — Distribusi Ikan',
-                    'slug' => 'raja-ikan-sistem-manajemen-distribusi-ikan-' . $user->id,
-                    'description' => 'Aplikasi distribusi ikan — driver pakai Flutter, rute dioptimasi algoritma genetika, admin pakai Laravel + React.',
-                    'content' => "### Masalah\n\nRute kirim disusun manual, jadinya muter-muter dan sering telat.\n\n### Yang saya bikin\n\nAplikasi driver Flutter + optimasi rute (Flask), dashboard admin Laravel + React buat pesanan dan pantau armada. Semua nyambung via REST API.",
-                    'technologies' => ['Laravel', 'React', 'Flask', 'Python', 'PostgreSQL', 'Flutter'],
-                    'image' => 'https://placehold.co/600x400/png?text=Raja+Ikan+Distribusi',
-                    'project_url' => 'https://zettdev.my.id',
-                    'github_url' => 'https://github.com/asmindev/raja-ikan',
-                ],
-                [
-                    'title' => 'Tracking Kontainer Pelabuhan',
-                    'slug' => 'sistem-pelacakan-kontainer-pelabuhan-' . $user->id,
-                    'description' => 'Pelacakan kontainer pelabuhan real-time, antrean FIFO, dashboard React.',
-                    'content' => "### Masalah\n\nKontainer dicatat manual, posisi antrean nggak kelihatan.\n\n### Yang saya bikin\n\nSistem tracking real-time pakai antrean FIFO + dashboard React. Status berubah langsung kelihatan, nggak perlu refresh.",
-                    'technologies' => ['Laravel', 'React', 'Inertia.js', 'PostgreSQL'],
-                    'image' => 'https://placehold.co/600x400/png?text=Pelacakan+Kontainer',
-                    'project_url' => 'https://zettdev.my.id',
-                    'github_url' => 'https://github.com/asmindev/port-container-tracker',
-                ],
-                [
-                    'title' => 'Rekomendasi Kuliner',
-                    'slug' => 'sistem-rekomendasi-kuliner-' . $user->id,
-                    'description' => 'Rekomendasi makanan pakai SVD, backend Flask, frontend React.',
-                    'content' => "Rekomendasi makanan pakai SVD buat personalisasi. Backend Flask, frontend React.",
-                    'technologies' => ['Python', 'Flask', 'React'],
-                    'image' => 'https://placehold.co/600x400/png?text=Rekomendasi+Kuliner',
-                    'project_url' => 'https://zettdev.my.id',
-                    'github_url' => 'https://github.com/asmindev/culinary-recommender',
-                ],
-                [
-                    'title' => 'Manajemen Kapal Phinisi',
-                    'slug' => 'sistem-manajemen-kapal-phinisi-' . $user->id,
-                    'description' => 'Sistem operasional kapal Phinisi — Laravel 12 + React, dari database sampai live 30 hari.',
-                    'content' => "Sistem operasional kapal Phinisi fullstack. Dikerjain sendiri dari nol sampai deploy 30 hari. UI dibikin gampang biar staf non-teknis langsung pakai.",
-                    'technologies' => ['Laravel', 'React', 'Inertia.js'],
-                    'image' => 'https://placehold.co/600x400/png?text=Manajemen+Kapal+Phinisi',
-                    'project_url' => 'https://zettdev.my.id',
-                    'github_url' => 'https://github.com/asmindev/phinisi-management',
-                ],
-                [
-                    'title' => 'POS Toko Bahan Bangunan',
-                    'slug' => 'sistem-manajemen-pos-bahan-bangunan-' . $user->id,
-                    'description' => 'POS + inventaris toko bahan bangunan, Laravel 12, stok real-time.',
-                    'content' => "Membangun sistem manajemen POS dan inventaris Laravel 12 yang mendukung ratusan SKU aktif, transaksi penjualan harian, dan pelacakan stok real-time untuk peritel bahan bangunan.",
-                    'technologies' => ['Laravel', 'MySQL'],
-                    'image' => 'https://placehold.co/600x400/png?text=POS+Bahan+Bangunan',
-                    'project_url' => 'https://zettdev.my.id',
-                    'github_url' => 'https://github.com/asmindev/pos-tb',
-                ],
-                [
-                    'title' => 'Booking Tiket Phinisi',
-                    'slug' => 'phinisi-ticket-booking-' . $user->id,
-                    'description' => 'Booking tiket kapal Phinisi — alur pesan simpel, UI Shadcn, bayar via Xendit.',
-                    'content' => 'Dibangun dengan Laravel, React, TypeScript, dan Inertia.js.',
-                    'technologies' => ['Laravel', 'React', 'Typescript', 'Shadcn UI', 'Inertia.js'],
-                    'image' => 'https://placehold.co/600x400/png?text=Phinisi+Booking',
-                    'project_url' => 'https://zettdev.my.id',
-                    'github_url' => 'https://github.com/asmindev/phinisi-ticket-booking',
-                ],
-                [
-                    'title' => 'ERP Pelayaran Safinah',
-                    'slug' => 'safinah-enterprise-erp-' . $user->id,
-                    'description' => 'Arsitektur ERP maritim Odoo. Optimalisasi performa laporan menggunakan Raw SQL dan keamanan data multi-cabang.',
-                    'detailed_description' => 'Mengarsiteki sistem Odoo untuk manajemen pelayaran (Ship & Cargo). Membangun puluhan custom module operasional dan mengoptimalkan komputasi laporan mutasi kapal.',
-                    'content' => "### Architectural Case Study: Safinah Maritime ERP\n\n#### Modul Accounting\n- **Kustomisasi (Inheritance):** Meng-override logika dari `account` bawaan. Modifikasi meliputi fungsionalitas di: `custom_expense`, `custom_invoice`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `vendor_bill_access`, `partner_signature_field`, `branch_data_access`, `om_account_budget`, `mass_payment_expense`, `om_account_accountant`, `om_account_asset`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_reimbursment`, `account_financial_report`, `report_vendor_payment`, `report_expense_summary`, `report_piutang_customer`, `accounting_pdf_reports`.\n- **Problem Solved & Result:** Mengeliminasi pembukuan manual dan kompleksitas cashflow multi-company/cabang. Menghasilkan rekonsiliasi pembayaran otomatis dan pelacakan arus kas (Cashbook) yang presisi.\n\n#### Modul Sales\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `ks_dn_advance`, `ks_dashboard_ninja`, `ks_website_dashboard_ninja`.\n- **Problem Solved & Result:** Mengotomatisasi sistem kontrak dan penagihan B2B yang rumit. Proses billing menjadi terarah dan terhindar dari human-error.\n\n#### Modul Inventory\n- **Kustomisasi (Inheritance):** Meng-override logika dari `purchase`, `account` bawaan. Modifikasi meliputi fungsionalitas di: berbagai sub-modul pendukung.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `purchase_ship`, `ship`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_ship_purchase_order`.\n- **Problem Solved & Result:** Mengatasi ketidakcocokan data operasional lapangan/armada dengan sistem pusat. Akurasi pergerakan barang (mutasi logistik/kapal) kini terpantau real-time.\n\n#### Modul HR\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `employee_reimburse`, `expense_access_groups`, `cancel_expense_adm`.\n- **Problem Solved & Result:** Menyatukan data komisi lapangan/armada dengan struktur HR. Hasilnya adalah perhitungan upah dan tunjangan (ESR/Loan) yang masuk tanpa gesekan ke payroll.\n\n#### Modul System\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `muk_autovacuum`, `muk_web_utils`, `date_range`, `web_debranding`, `administrator_authorization`, `muk_web_theme`, `muk_utils`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_xlsx`.\n- **Problem Solved & Result:** Mengatur skala infrastruktur database dan otorisasi menu untuk menjamin kestabilan instance ERP secara keseluruhan.\n\n",
-                    'tags' => ['ERP', 'Maritim', 'Backend', 'Database', 'Python'],
-                    'technologies' => ['Odoo', 'Python', 'PostgreSQL', 'QWeb', 'SQL'],
-                    'image' => 'https://placehold.co/600x400/png?text=Safinah+Maritime+ERP',
-                    'project_url' => '',
-                    'github_url' => '',
-                ],
-                [
-                    'title' => 'ERP Fadhil Indokreatif',
-                    'slug' => 'fadhil-indokreatif-erp-' . $user->id,
-                    'description' => 'Ekosistem Odoo multi-company untuk Manufaktur Percetakan & Konstruksi. Otomatisasi BoM dan laporan akuntansi eksekusi SQL.',
-                    'detailed_description' => 'Menyatukan unit bisnis percetakan dan konstruksi dalam satu instance Odoo. Membuat kalkulasi BoM dimensi area dinamis dan optimasi reporting keuangan skala besar.',
-                    'content' => "### Architectural Case Study: Fadhil Corporate ERP\n\n#### Modul Accounting\n- **Kustomisasi (Inheritance):** Meng-override logika dari `hr`, `sale`, `mrp`, `account` bawaan. Modifikasi meliputi fungsionalitas di: `custom_inventory_loss`, `app_odoo_customize`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `hr_cash_advance`, `om_fiscal_year`, `om_account_followup`, `om_account_budget`, `om_recurring_payments`, `om_account_accountant`, `om_account_asset`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `om_account_daily_reports`, `accounting_pdf_reports`.\n- **Problem Solved & Result:** Mengeliminasi pembukuan manual dan kompleksitas cashflow multi-company/cabang. Menghasilkan rekonsiliasi pembayaran otomatis dan pelacakan arus kas (Cashbook) yang presisi.\n\n#### Modul HR\n- **Kustomisasi (Inheritance):** Meng-override logika dari `hr` bawaan. Modifikasi meliputi fungsionalitas di: `custom_attendance`, `custom_create_user_from_employee`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `attendance_dbinfo`, `hr_overtime`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_attendance`.\n- **Problem Solved & Result:** Menyatukan data komisi lapangan/armada dengan struktur HR. Hasilnya adalah perhitungan upah dan tunjangan (ESR/Loan) yang masuk tanpa gesekan ke payroll.\n\n#### Modul System\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `sh_backmate_theme_adv`, `app_common`, `show_db_name_debug`.\n- **Problem Solved & Result:** Mengatur skala infrastruktur database dan otorisasi menu untuk menjamin kestabilan instance ERP secara keseluruhan.\n\n",
-                    'tags' => ['ERP', 'Backend', 'Manufacturing', 'Accounting'],
-                    'technologies' => ['Odoo', 'Python', 'PostgreSQL', 'QWeb'],
-                    'image' => 'https://placehold.co/600x400/png?text=Fadhil+Corporate+ERP',
-                    'project_url' => '',
-                    'github_url' => '',
-                ],
-                [
-                    'title' => 'ERP Distribusi Karya Jaya',
+                    'title' => 'Karya Jaya — ERP Ritel & POS',
                     'slug' => 'karya-jaya-retail-pos-' . $user->id,
-                    'description' => 'Transformasi Odoo mencakup 2.500+ file custom. Mengotomatisasi ekosistem Finance, Logistik armada, Engine Komisi, dan Redis POS.',
-                    'detailed_description' => 'Mendesain ulang behavior bawaan Odoo di seluruh departemen krusial. Sistem kasir tidak lagi crash berkat arsitektur Redis, logistik terpetakan secara otomatis, dan pelaporan E-Faktur berjalan tanpa campur tangan manual.',
-                    'content' => "### Architectural Case Study: Karya Jaya ERP\n\n#### Modul Accounting\n- **Kustomisasi (Inheritance):** Meng-override logika dari `hr`, `sale`, `account`, `point_of_sale`, `purchase`, `stock`, `mrp` bawaan. Modifikasi meliputi fungsionalitas di: `custom_age_invoice`, `deposit_customer`, `customer_activity_statement`, `mcl`, `custom_inventory_rollback`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `purchase_landed_cost`, `purchase_global_discount`, `dc_dashboard`, `loyalty_point`, `configuration_profit_konsinyasi`, `confirmation_date_invoice`, `account_invoice_view_payment`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_sale_location`, `product_category_report`, `report_inventory_date`, `top_pos_report`, `account_financial_report_date_range`, `report_overdue_invoice`, `report_turnover_by_city`.\n- **Problem Solved & Result:** Mengeliminasi pembukuan manual dan kompleksitas cashflow multi-company/cabang. Menghasilkan rekonsiliasi pembayaran otomatis dan pelacakan arus kas (Cashbook) yang presisi.\n\n#### Modul POS\n- **Kustomisasi (Inheritance):** Meng-override logika dari `sale`, `point_of_sale`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: `pos_receipt_custom_template`, `pos_promotion`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `pos_hs_code`, `odoo_pos_keyboard`, `config_cashback_loyalty`, `pos_discount_template`, `authorization_history`, `pos_pricelist`, `stock_delivery_note`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_sale_details_xlsx`, `report_surat_jalan`, `report_pos_sale`, `pos_z_report`, `profit_pos_report`, `report_deposit_transaction`, `report_hourly_cashier_sales`.\n- **Problem Solved & Result:** Memecahkan batasan fungsional POS native yang kaku. Hasilnya sinkronisasi transaksi sangat cepat dan terintegrasi ekosistem hardware/promo lokal klien.\n\n#### Modul Sales\n- **Kustomisasi (Inheritance):** Meng-override logika dari `sale`, `purchase`, `mrp`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: `commission_config_due_date_customer`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `ks_dashboard_ninja`, `sale_order_warn`, `delivery_dashboard`, `stock_picking_return_approval`, `sale_order_revision`, `sale_approval`, `user_approval`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_forecast`, `profit_sale_report`, `report_by_brand`, `report_loyalti_point`, `so_report_groupby_customer`, `sr_sales_report_saleperson_groupby`, `report_product_price_history`.\n- **Problem Solved & Result:** Mengotomatisasi sistem kontrak dan penagihan B2B yang rumit. Proses billing menjadi terarah dan terhindar dari human-error.\n\n#### Modul Purchase\n- **Kustomisasi (Inheritance):** Meng-override logika dari `hr`, `purchase`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: berbagai sub-modul pendukung.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `purchase_order_approved`, `purchase_request_to_rfq`, `purchase_cancel_qty`, `purchase_request`, `purchase_request_to_rfq_order_approved`, `purchase_discount`, `purchase_order_approval_block`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `po_report`.\n- **Problem Solved & Result:** Mencegah pengadaan di luar batas wajar (rogue purchasing). Sistem berhasil menahan pemborosan via Tiered Validation.\n\n#### Modul Inventory\n- **Kustomisasi (Inheritance):** Meng-override logika dari `stock` bawaan. Modifikasi meliputi fungsionalitas di: `custom_stock_opname`, `custom_reordering_rules`, `custom_stock_no_create`, `custom_stock`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `product_export_update`, `product_history_tracking`, `product_inventory_location`, `stock_move_optimation`, `dashboard_fsd`, `update_fsd_wizard`, `mcl_product_import`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_inventory_movement`, `report_transfer_product`, `internal_transfer_report`, `report_inventory_csi`, `report_product_mutation`.\n- **Problem Solved & Result:** Mengatasi ketidakcocokan data operasional lapangan/armada dengan sistem pusat. Akurasi pergerakan barang (mutasi logistik/kapal) kini terpantau real-time.\n\n#### Modul HR\n- **Kustomisasi (Inheritance):** Meng-override logika dari `hr` bawaan. Modifikasi meliputi fungsionalitas di: `hr_employee_customization`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `hr_contract_allowances`, `manager_employee_access`.\n- **Problem Solved & Result:** Menyatukan data komisi lapangan/armada dengan struktur HR. Hasilnya adalah perhitungan upah dan tunjangan (ESR/Loan) yang masuk tanpa gesekan ke payroll.\n\n#### Modul System\n- **Kustomisasi (Inheritance):** Meng-override logika dari `core_modules` bawaan. Modifikasi meliputi fungsionalitas di: `custom_label_product`, `mail_base`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `redis_session_module`, `web_widget_many2many_tags_multi_selection`, `smile_redis_session_store`, `vit_kelurahan`, `access_restricted`, `theme_kit`, `query_deluxe`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_xlsx`, `report_history_opname`.\n- **Problem Solved & Result:** Mengatur skala infrastruktur database dan otorisasi menu untuk menjamin kestabilan instance ERP secara keseluruhan.\n\n",
-                    'tags' => ['ERP', 'Distribution', 'Accounting', 'HRIS', 'Redis', 'Tax'],
-                    'technologies' => ['Odoo', 'Python', 'PostgreSQL', 'Redis', 'REST API', 'JavaScript'],
-                    'image' => 'https://placehold.co/600x400/png?text=Karya+Jaya+Distribution+ERP',
+                    'description' => 'Kustomisasi menyeluruh hampir seluruh root modul dan laporan pada Odoo 10 multi-branch, lengkap dengan modul promo, aplikasi web khusus karyawan untuk stock opname, serta optimasi performa agar sistem lebih responsif.',
+                    'detailed_description' => 'Sistem ERP Odoo 10 multi-branch untuk supermarket ritel bahan bangunan berskala besar. Meliputi kustomisasi hampir seluruh root modul (POS, Sales, Purchase, Inventory, Accounting), pembangunan aplikasi web terpisah untuk stock opname karyawan, modul promo, serta optimasi performa aplikasi.',
+                    'content' => "### Ringkasan Sistem\n\nKarya Jaya adalah jaringan supermarket ritel bahan bangunan dengan operasional multi-cabang (`multi-branch`). Untuk menyesuaikan sistem dengan kompleksitas transaksi ritel harian, dilakukan kustomisasi mendalam pada hampir seluruh root modul Odoo 10.\n\n### Lingkup Pekerjaan\n- **Kustomisasi Root Modul & Laporan:** Penyesuaian alur pada POS, Sales, Purchase, Inventory, dan Accounting beserta puluhan laporan operasional dan keuangan khusus (QWeb & XLSX).\n- **Aplikasi Stock Opname Karyawan:** Membangun aplikasi web terpisah berbasis React (`kjs-stock-opname`) yang terhubung dengan Odoo agar karyawan gudang dapat melakukan stock opname lebih cepat dan akurat.\n- **Modul Promo & POS:** Pengembangan skema promo, cashback/loyalty, kontrol harga, serta integrasi cetak dot-matrix.\n- **Optimasi Performa:** Perbaikan query dan struktur akses agar aplikasi tetap cepat dan responsif saat menangani volume transaksi dan SKU yang besar.",
+                    'technologies' => ['Odoo', 'Python', 'PostgreSQL', 'React', 'Typescript', 'REST API'],
+                    'image' => '',
                     'project_url' => '',
                     'github_url' => '',
                 ],
                 [
-                    'title' => 'ERP Logistik Nawacena',
-                    'slug' => 'nawacena-primaraya-erp-logistik-' . $user->id,
-                    'description' => 'Sistem Odoo kustom untuk logistik bahan bakar. Manajemen utilitas armada, upah otomatis supir, dan tracking rute pengiriman.',
-                    'detailed_description' => 'Sistem spesialis logistik kargo cair. Manajemen kapasitas armada tanker, hitung upah jalan berdasar rute, dan komputasi komisi logistik.',
-                    'content' => "### Architectural Case Study: Nawacena Logistics\n\n#### Modul Accounting\n- **Kustomisasi (Inheritance):** Meng-override logika dari `hr`, `sale`, `account`, `mrp`, `purchase`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: `custom_delivery_pro`, `custom_backdate`, `app_odoo_customize`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `payment_request`, `inventory_audit_export`, `pr_invoice`, `pr_expenses_pro`, `ohrms_loan`, `pr_expenses`, `google_gmail`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `account_financial_report`, `report_equity`, `accounting_pdf_reports`, `report_profit_loss_inc_installments_pro`, `report_invoice`, `report_profit_loss_inc_installments`, `report_equity_pro`.\n- **Problem Solved & Result:** Mengeliminasi pembukuan manual dan kompleksitas cashflow multi-company/cabang. Menghasilkan rekonsiliasi pembayaran otomatis dan pelacakan arus kas (Cashbook) yang presisi.\n\n#### Modul POS\n- **Kustomisasi (Inheritance):** Meng-override logika dari `point_of_sale`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: berbagai sub-modul pendukung.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `muk_pos_branding`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `custom_report`.\n- **Problem Solved & Result:** Memecahkan batasan fungsional POS native yang kaku. Hasilnya sinkronisasi transaksi sangat cepat dan terintegrasi ekosistem hardware/promo lokal klien.\n\n#### Modul Sales\n- **Kustomisasi (Inheritance):** Meng-override logika dari `sale`, `purchase`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: `custom_customer`, `custom_responsible`, `custom_customer_pro`, `custom_delivery`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `ks_dashboard_ninja`, `sale_order_variant_mgmt`, `mass_editing_price`, `employees_involved_in_sales`, `ks_dn_advance`, `work_order`, `stock_card`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_inventory`.\n- **Problem Solved & Result:** Mengotomatisasi sistem kontrak dan penagihan B2B yang rumit. Proses billing menjadi terarah dan terhindar dari human-error.\n\n#### Modul Purchase\n- **Kustomisasi (Inheritance):** Meng-override logika dari `purchase` bawaan. Modifikasi meliputi fungsionalitas di: `custom_purchase_pro`, `custom_purchase`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `custom_report_purchase`, `custom_menu_report_purchase`, `custom_report_purchase_pro`, `report_purchase`.\n- **Problem Solved & Result:** Mencegah pengadaan di luar batas wajar (rogue purchasing). Sistem berhasil menahan pemborosan via Tiered Validation.\n\n#### Modul Inventory\n- **Kustomisasi (Inheritance):** Meng-override logika dari `fleet`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: `cancel_services_logs`, `warehouse_services_log`, `custom_fleet`, `custom_fleet_pro`, `cancel_services_logs_pro`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `inv_loss_product`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_stock_on_hand`, `report_transport_pro`, `report_transport`, `report_trip_fleet`.\n- **Problem Solved & Result:** Mengatasi ketidakcocokan data operasional lapangan/armada dengan sistem pusat. Akurasi pergerakan barang (mutasi logistik/kapal) kini terpantau real-time.\n\n#### Modul HR\n- **Kustomisasi (Inheritance):** Meng-override logika dari `purchase`, `stock`, `account` bawaan. Modifikasi meliputi fungsionalitas di: berbagai sub-modul pendukung.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `fee_tanker_pro`, `theme_common`, `fee_driver`, `pr_tanker_delivery`, `tanker_delivery`, `cancel_expense`, `fee_driver_pro`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_expense`, `report_fee_driver`, `report_fee_tanker`.\n- **Problem Solved & Result:** Menyatukan data komisi lapangan/armada dengan struktur HR. Hasilnya adalah perhitungan upah dan tunjangan (ESR/Loan) yang masuk tanpa gesekan ke payroll.\n\n#### Modul System\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `muk_web_client_refresh`, `oi_stop_database_manager`, `web_widget_x2many_2d_matrix`, `access_restricted`, `muk_web_theme`, `mass_operation_abstract`, `query_deluxe`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_xlsx`.\n- **Problem Solved & Result:** Mengatur skala infrastruktur database dan otorisasi menu untuk menjamin kestabilan instance ERP secara keseluruhan.\n\n",
-                    'tags' => ['ERP', 'Backend', 'Logistik'],
+                    'title' => 'Tulus Abadi Sukses — ERP Multi-Company',
+                    'slug' => 'tulus-abadi-sukses-erp-' . $user->id,
+                    'description' => 'Implementasi dan kustomisasi Odoo 10 multi-company untuk distribusi dan ritel skala besar (serupa arsitektur Karya Jaya), mencakup perancangan ulang database indexing guna mempercepat query dan akses laporan.',
+                    'detailed_description' => 'Implementasi Odoo 10 multi-company dengan skala kustomisasi root modul dan laporan yang serupa dengan Karya Jaya, disertai optimasi database indexing PostgreSQL untuk menjaga kecepatan akses data lintas perusahaan.',
+                    'content' => "### Ringkasan Sistem\n\nTulus Abadi Sukses mengoperasikan ekosistem ritel dan distribusi dalam skema **multi-company** pada Odoo 10, dengan cakupan kustomisasi modul dan laporan yang sejajar dengan Karya Jaya.\n\n### Lingkup Pekerjaan\n- **Arsitektur Multi-Company:** Penyesuaian alur Sales, Purchase, Inventory, POS, dan Accounting agar isolasi dan konsolidasi antar perusahaan berjalan rapi.\n- **Database Indexing & Performa:** Melakukan audit query lambat dan menambahkan/memperbaiki indexing di PostgreSQL pada tabel transaksi besar (stok, faktur, dan laporan keuangan) sehingga waktu muat aplikasi dan laporan meningkat signifikan.",
+                    'technologies' => ['Odoo', 'Python', 'PostgreSQL', 'QWeb', 'JavaScript'],
+                    'image' => '',
+                    'project_url' => '',
+                    'github_url' => '',
+                ],
+                [
+                    'title' => 'Colorado Anugrah Bestari — ERP Tambang',
+                    'slug' => 'colorado-anugrah-bestari-erp-' . $user->id,
+                    'description' => 'ERP Odoo 17 tambang dari hulu ke hilir dengan fokus pada sisi hulu: produksi mining hingga menjadi stok, REST API untuk aplikasi mobile, dashboard operasional mining, modul HSE & P2H lapangan, serta analytic account plan berbasis shared COA.',
+                    'detailed_description' => 'Arsitektur ERP tambang nikel multi-site di Odoo 17 yang berfokus pada operasional hulu (produksi mining hingga menjadi stok), REST API mobile, dashboard mining, modul HSE & P2H sesuai SOP lapangan, serta analytic account plan dengan shared COA.',
+                    'content' => "### Ringkasan Sistem\n\nERP Odoo 17 untuk PT Colorado Anugrah Bestari yang mencakup alur tambang hulu hingga hilir across multiple sites (Head Office & site tambang) menggunakan **Shared COA** dan **Analytic Account Plan** per site.\n\n### Fokus Pengembangan (Sisi Hulu & Lapangan)\n- **Produksi Mining hingga Stok:** Pencatatan RKH/LKH, ritase, hourmeter, dan pergerakan material dari pit hingga menjadi stok dome siap barging.\n- **Mobile REST API (`mining_operations_api`):** API terstruktur untuk aplikasi mobile operator lapangan, pencatat hourmeter, dan pengisian BBM.\n- **Dashboard Mining (`mining_dashboard`):** Visualisasi KPI operasional produksi, availability armada, dan losstime.\n- **Modul HSE & P2H (`mining_hse`, `fleet_p2h`):** Alur inspeksi harian P2H & APAR, safety patrol, commissioning unit, dan pelaporan insiden sesuai standar operasional tambang.",
+                    'technologies' => ['Odoo', 'Python', 'PostgreSQL', 'REST API', 'Docker'],
+                    'image' => '',
+                    'project_url' => '',
+                    'github_url' => '',
+                ],
+                [
+                    'title' => 'SIMRS Pelita Ibu',
+                    'slug' => 'simrs-pelita-ibu-' . $user->id,
+                    'description' => 'Platform SIMRS berbasis Laravel, Inertia, dan React yang mencakup pendaftaran & antrean pasien, rawat inap & manajemen bed, rekam medis elektronik (EMR), farmasi & stok obat, penagihan & penjamin, serta audit akses & break-glass RBAC.',
+                    'detailed_description' => 'Sistem Informasi Manajemen Rumah Sakit (SIMRS) lengkap berbasis Laravel, Inertia.js, dan React untuk RS Pelita Ibu—mengintegrasikan alur pelayanan klinis, rekam medis elektronik, farmasi, penagihan, dan keamanan akses data pasien.',
+                    'content' => "### Ringkasan Sistem\n\nSIMRS Pelita Ibu adalah sistem informasi rumah sakit terpadu yang dibangun dengan **Laravel, Inertia.js, dan React (TypeScript)** untuk mendigitalisasi seluruh alur layanan pasien dan administrasi klinis.\n\n### Fitur Utama\n- **Pendaftaran, Antrean & Rawat Inap:** Registrasi pasien, manajemen kunjungan (encounter), antrean poli, jadwal dokter, admisi rawat inap, serta pemantauan ketersediaan bed dan unit.\n- **Rekam Medis Elektronik (EMR):** Pencatatan asesmen klinis, diagnosis, tindakan/prosedur, order penunjang diagnostik, catatan sensitif, hingga laporan klinis terstruktur.\n- **Farmasi & Inventaris:** Peresepan elektronik, manajemen stok farmasi, lokasi penyimpanan, dan kategori produk/obat.\n- **Penagihan & Penjamin:** Manajemen tarif layanan, penjamin/asuransi (guarantor), penerbitan invoice, dan pencatatan pembayaran.\n- **Keamanan & Audit Klinis:** Role-Based Access Control (RBAC), mekanisme akses darurat *Break-Glass*, serta log aktivitas dan audit akses data pasien.",
+                    'technologies' => ['Laravel', 'React', 'Inertia.js', 'Typescript', 'Tailwind CSS', 'PostgreSQL'],
+                    'image' => '',
+                    'project_url' => '',
+                    'github_url' => '',
+                ],
+                [
+                    'title' => 'Fadhil Indokreatif — ERP Manufaktur',
+                    'slug' => 'fadhil-indokreatif-erp-' . $user->id,
+                    'description' => 'Sistem Odoo 17 multi-company untuk bisnis percetakan dan konstruksi (papan reklame, dll.), berfokus pada kustomisasi Sales Order (SO) dan Manufacturing (MRP) agar alur pemesanan mengikuti operasional lapangan dan pelacakan stok tetap presisi.',
+                    'detailed_description' => 'Implementasi Odoo 17 multi-company untuk unit bisnis percetakan dan konstruksi (papan reklame, dll.) dengan fokus pada sinkronisasi alur Sales Order, Manufacturing (MRP), dan pelacakan stok material.',
+                    'content' => "### Ringkasan Sistem\n\nFadhil Indokreatif bergerak di bidang percetakan dan konstruksi (seperti pembuatan papan reklame) dengan struktur **multi-company** pada Odoo 17.\n\n### Lingkup Pekerjaan\n- **Kustomisasi Sales Order (SO) & Manufacturing (MRP):** Menyesuaikan alur pemesanan agar mengikuti proses kerja aktual di lapangan (spesifikasi dimensi/area, BoM dinamis, hingga perintah produksi konstruksi).\n- **Pelacakan Stok Terjaga:** Memastikan setiap pemakaian bahan baku pada proses produksi dan konstruksi tetap tercatat rapi sehingga stok gudang mudah dilacak dan diaudit.",
                     'technologies' => ['Odoo', 'Python', 'PostgreSQL', 'QWeb'],
-                    'image' => 'https://placehold.co/600x400/png?text=Nawacena+Logistics+ERP',
+                    'image' => '',
                     'project_url' => '',
                     'github_url' => '',
                 ],
                 [
-                    'title' => 'ERP Grosir Tulusdev',
-                    'slug' => 'tulusdev-wholesale-erp-' . $user->id,
-                    'description' => 'Restrukturisasi aliran data Grosir (B2B) menggunakan WebSockets untuk stok mutlak, validasi Procurement, dan HRMS Loan.',
-                    'detailed_description' => 'Mengeksekusi ekosistem retail cepat dan distribusi grosir dalam satu core. Memecahkan lag data stok dengan WebSockets, validasi Purchase Request berjenjang, dan bypass hardware printer Dotmatrix.',
-                    'content' => "### Architectural Case Study: Tulusdev B2B Ecosystem\n\n#### Modul Accounting\n- **Kustomisasi (Inheritance):** Meng-override logika dari `sale`, `account`, `point_of_sale`, `purchase`, `stock`, `mrp` bawaan. Modifikasi meliputi fungsionalitas di: `customer_activity_statement`, `custom_company_setting`, `customer_outstanding_statement`, `custom_branch`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `purchase_landed_cost`, `purchase_global_discount`, `loyalty_point`, `account_invoice_view_payment`, `vit_dotmatrix`, `commission_management`, `vit_journal_voucher`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `custom_report_internal`, `account_invoice_report_by_partner`, `custom_report_financial`, `account_financial_report_date_range`, `pos_report_saleperson_groupby`, `report_giro`, `report_account_receivable`.\n- **Problem Solved & Result:** Mengeliminasi pembukuan manual dan kompleksitas cashflow multi-company/cabang. Menghasilkan rekonsiliasi pembayaran otomatis dan pelacakan arus kas (Cashbook) yang presisi.\n\n#### Modul POS\n- **Kustomisasi (Inheritance):** Meng-override logika dari `sale`, `point_of_sale`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: `pos_receipt_custom_template`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `odoo_pos_keyboard`, `config_cashback_loyalty`, `pos_pricelist`, `pos_discount_base`, `pos_uoms_price`, `pos_orders_history`, `longpolling_available_qty_in_pos`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `pos_order_report_detail`, `profit_pos_report`, `report_pos_by_categ_prod`.\n- **Problem Solved & Result:** Memecahkan batasan fungsional POS native yang kaku. Hasilnya sinkronisasi transaksi sangat cepat dan terintegrasi ekosistem hardware/promo lokal klien.\n\n#### Modul Sales\n- **Kustomisasi (Inheritance):** Meng-override logika dari `sale`, `mrp`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: berbagai sub-modul pendukung.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `sale_commission_areamanager`, `so_print`, `sale_order_revision`, `sale_commission_pricelist`, `sale_commission_formula`, `sale_approval`, `sale_cancel_reason`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_sale_by_product_category`, `report_pricelist_product`, `so_report_groupby_customer`, `sr_sales_report_saleperson_groupby`, `so_report_by_salesperson`.\n- **Problem Solved & Result:** Mengotomatisasi sistem kontrak dan penagihan B2B yang rumit. Proses billing menjadi terarah dan terhindar dari human-error.\n\n#### Modul Purchase\n- **Kustomisasi (Inheritance):** Meng-override logika dari `purchase`, `hr` bawaan. Modifikasi meliputi fungsionalitas di: berbagai sub-modul pendukung.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `purchase_order_approved`, `product_supplierinfo_discount`, `purchase_request_to_rfq`, `purchase_cancel_qty`, `purchase_last_price_info`, `purchase_request_to_rfq_order_approved`, `purchase_order_approval_block`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `po_report`.\n- **Problem Solved & Result:** Mencegah pengadaan di luar batas wajar (rogue purchasing). Sistem berhasil menahan pemborosan via Tiered Validation.\n\n#### Modul Inventory\n- **Kustomisasi (Inheritance):** Meng-override logika dari `mrp`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: `custom_reordering_rules`, `custom_label`, `custom_stock`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `product_generator_sku`, `mrp_bom_current_stock`, `product_inventory_location`, `stock_move_optimation`, `vit_stock_card_pro`, `product_default_routes`, `stock_by_wh_in_prod`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `internal_transfer_report`, `report_stock_opname`, `report_detailed_inventory`.\n- **Problem Solved & Result:** Mengatasi ketidakcocokan data operasional lapangan/armada dengan sistem pusat. Akurasi pergerakan barang (mutasi logistik/kapal) kini terpantau real-time.\n\n#### Modul HR\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `theme_common`, `persistent_tree_view`.\n- **Problem Solved & Result:** Menyatukan data komisi lapangan/armada dengan struktur HR. Hasilnya adalah perhitungan upah dan tunjangan (ESR/Loan) yang masuk tanpa gesekan ke payroll.\n\n#### Modul MRP\n- **Kustomisasi (Inheritance):** Meng-override logika dari `mrp` bawaan. Modifikasi meliputi fungsionalitas di: berbagai sub-modul pendukung.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `mrp_bom_location`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `mrp_bom_matrix_report`.\n- **Problem Solved & Result:** Menyatukan instruksi produksi langsung dengan divisi terkait. Kalkulasi BoM dieksekusi secara dinamis tanpa jeda komunikasi.\n\n#### Modul System\n- **Kustomisasi (Inheritance):** Meng-override logika dari `core_modules` bawaan. Modifikasi meliputi fungsionalitas di: `mail_base`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `redis_session_module`, `web_widget_many2many_tags_multi_selection`, `smile_redis_session_store`, `vit_kelurahan`, `access_restricted`, `theme_kit`, `backend_theme_v10`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `base_report_to_printer`, `report_xlsx`.\n- **Problem Solved & Result:** Mengatur skala infrastruktur database dan otorisasi menu untuk menjamin kestabilan instance ERP secara keseluruhan.\n\n",
-                    'tags' => ['ERP', 'HRMS Loan', 'WebSockets', 'Dotmatrix', 'Wholesale'],
-                    'technologies' => ['Odoo', 'Python', 'PostgreSQL', 'Raw SQL', 'JavaScript', 'Hardware Sync'],
-                    'image' => 'https://placehold.co/600x400/png?text=Tulusdev+Wholesale+ERP',
+                    'title' => 'Safinah — ERP Expense & Invoice',
+                    'slug' => 'safinah-enterprise-erp-' . $user->id,
+                    'description' => 'Kustomisasi Odoo 12 yang berfokus pada alur reimburse karyawan melalui modul Expense yang terhubung langsung ke Invoice, menyesuaikan flow persetujuan dan pencatatan agar selaras dengan SOP operasional kantor di lapangan.',
+                    'detailed_description' => 'Kustomisasi alur Expense dan Invoice di Odoo 12 untuk menjembatani proses reimburse karyawan lapangan dengan pembukuan dan penagihan perusahaan sesuai SOP operasional.',
+                    'content' => "### Ringkasan Sistem\n\nPada proyek Safinah (Odoo 12), fokus utama pengembangan adalah menyelaraskan alur administrasi keuangan dengan kebutuhan operasional kantor dan tim lapangan.\n\n### Lingkup Pekerjaan\n- **Reimburse Karyawan (Expense):** Kustomisasi modul Expense (`employee_reimburse`, `custom_expense`, `expense_access_groups`) untuk pengajuan, verifikasi berjenjang, dan pembatalan/revisi klaim.\n- **Integrasi Expense ke Invoice:** Menghubungkan data pengeluaran/reimburse langsung dengan modul Invoice (`custom_invoice`, `mass_payment_expense`) sehingga pencatatan tagihan dan pembayaran tetap konsisten dengan SOP lapangan.",
+                    'technologies' => ['Odoo', 'Python', 'PostgreSQL', 'QWeb'],
+                    'image' => '',
                     'project_url' => '',
                     'github_url' => '',
                 ],
                 [
-                    'title' => 'ERP Ritel Glory Dev',
-                    'slug' => 'glory-dev-advanced-erp-' . $user->id,
-                    'description' => 'Inovasi *Point of Sale* yang mampu mengontrol arus Produksi (MRP) di dapur, rekap hutang terpusat, dan *Auto-cleanup Database*.',
-                    'detailed_description' => 'Membalik paradigma sistem kasir biasa. Di Glory Dev, POS digunakan sebagai antarmuka komando multi-fungsi yang memerintahkan pabrikasi perakitan, mencatat pengeluaran akuntansi instan, dan membagi sesi pesanan antar terminal.',
-                    'content' => "### Architectural Case Study: Glory Dev Ecosystem\n\n#### Modul Accounting\n- **Kustomisasi (Inheritance):** Meng-override logika dari `hr`, `sale`, `account`, `point_of_sale`, `purchase`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: `app_odoo_customize`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `account_parent`, `ohrms_loan_accounting`, `om_account_asset`, `muk_account_accountant`, `pos_invoice_pay`, `om_account_budget`, `purchase_global_disc`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_product_category`, `report_purchase_items`, `report_payment_recap`, `accounting_pdf_reports`.\n- **Problem Solved & Result:** Mengeliminasi pembukuan manual dan kompleksitas cashflow multi-company/cabang. Menghasilkan rekonsiliasi pembayaran otomatis dan pelacakan arus kas (Cashbook) yang presisi.\n\n#### Modul POS\n- **Kustomisasi (Inheritance):** Meng-override logika dari `sale`, `point_of_sale`, `purchase`, `mrp`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: `pos_order_receipt_custom`, `custom_receipt`, `pos_receipt_custom_template`, `customer_member`, `custom_pos_mrp`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `pos_expenses_pay`, `pos_restaurant_base`, `pos_orders_history`, `pos_order_note`, `vit_turbo_pos_closing`, `pos_order_cancel`, `pos_discount_total`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `custom_report`, `pos_z_report_backend`.\n- **Problem Solved & Result:** Memecahkan batasan fungsional POS native yang kaku. Hasilnya sinkronisasi transaksi sangat cepat dan terintegrasi ekosistem hardware/promo lokal klien.\n\n#### Modul Sales\n- **Kustomisasi (Inheritance):** Meng-override logika dari `sale`, `purchase`, `stock` bawaan. Modifikasi meliputi fungsionalitas di: berbagai sub-modul pendukung.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `ks_dashboard_ninja`, `ks_dn_advance`, `sales_promotion`, `stock_card`, `ks_website_dashboard_ninja`, `access_cost_product`.\n- **Custom Reports:** Mendesain format pelaporan spesifik: `report_by_salesperson`.\n- **Problem Solved & Result:** Mengotomatisasi sistem kontrak dan penagihan B2B yang rumit. Proses billing menjadi terarah dan terhindar dari human-error.\n\n#### Modul Purchase\n- **Kustomisasi (Inheritance):** Meng-override logika dari `purchase` bawaan. Modifikasi meliputi fungsionalitas di: berbagai sub-modul pendukung.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `minimum_stock_vendor`.\n- **Problem Solved & Result:** Mencegah pengadaan di luar batas wajar (rogue purchasing). Sistem berhasil menahan pemborosan via Tiered Validation.\n\n#### Modul HR\n- **Kustomisasi (Inheritance):** Meng-override logika dari `hr` bawaan. Modifikasi meliputi fungsionalitas di: berbagai sub-modul pendukung.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `theme_common`, `detail_employee`.\n- **Problem Solved & Result:** Menyatukan data komisi lapangan/armada dengan struktur HR. Hasilnya adalah perhitungan upah dan tunjangan (ESR/Loan) yang masuk tanpa gesekan ke payroll.\n\n#### Modul System\n- **Kustomisasi (Inheritance):** Meng-override logika dari `core_modules` bawaan. Modifikasi meliputi fungsionalitas di: `detail_customer`.\n- **Support Module Baru:** Dibangun (standalone) untuk menyokong alur operasional: `muk_web_client_refresh`, `oi_stop_database_manager`, `access_restricted`, `muk_web_theme`, `muk_web_branding`, `muk_web_client`, `muk_web_utils`.\n- **Problem Solved & Result:** Mengatur skala infrastruktur database dan otorisasi menu untuk menjamin kestabilan instance ERP secara keseluruhan.\n\n",
-                    'tags' => ['ERP', 'Manufacturing', 'Kitchen Screen', 'Autovacuum', 'Accounting'],
-                    'technologies' => ['Odoo', 'JavaScript', 'PostgreSQL', 'Cron', 'Python'],
-                    'image' => 'https://placehold.co/600x400/png?text=Glory+Retail+Ecosystem',
+                    'title' => 'Laravel Repository Kampus',
+                    'slug' => 'laravel-campus-repository-' . $user->id,
+                    'description' => 'Aplikasi repositori akademik kampus berbasis Laravel, Inertia, dan React dengan alur tiga peran (Mahasiswa, Dosen, Admin), mencakup unggah karya per bab, antrean review dosen, pencarian publik, dan streaming preview dokumen.',
+                    'detailed_description' => 'Sistem repositori institusi kampus berbasis Laravel, Inertia.js, dan React untuk mengelola pengajuan, peninjauan, dan publikasi karya ilmiah mahasiswa secara terstruktur.',
+                    'content' => "### Ringkasan Sistem\n\nAplikasi repositori kampus yang dibangun dengan **Laravel, Inertia.js, React, dan Fortify** untuk memfasilitasi pengarsipan dan publikasi karya ilmiah akademik.\n\n### Fitur Utama\n- **Portal Publik & Pencarian:** Pencarian karya ilmiah, halaman detail karya, preview dokumen per bab secara *streaming*, serta kontrol unduhan.\n- **Alur Mahasiswa & Dosen:** Mahasiswa dapat mengunggah dan mengirim karya per bab untuk ditinjau; dosen memiliki antrean review untuk menyetujui atau mengembalikan revisi.\n- **Panel Admin:** Pengelolaan data fakultas, program studi/jurusan, kategori karya, pengguna, dan laporan repositori.",
+                    'technologies' => ['Laravel', 'React', 'Inertia.js', 'Typescript', 'Tailwind CSS'],
+                    'image' => '',
                     'project_url' => '',
                     'github_url' => '',
                 ],
                 [
-                    'title' => 'Aplikasi Notaris',
-                    'slug' => 'notary-management-app-' . $user->id,
-                    'description' => 'Sistem manajemen untuk kantor Notaris untuk melacak akta, klien, dan jadwal.',
-                    'content' => 'Aplikasi Fullstack Laravel + Inertia React.',
-                    'technologies' => ['Laravel', 'React', 'Inertia.js', 'Typescript'],
-                    'image' => 'https://placehold.co/600x400/png?text=Notary+App',
-                    'project_url' => 'https://zettdev.my.id',
-                    'github_url' => 'https://github.com/asmindev/notary-management-app',
-                ],
-                [
-                    'title' => 'Sikedar — Skripsi',
-                    'slug' => 'sikedar-thesis-' . $user->id,
-                    'description' => 'Proyek skripsi untuk mengukur kesadaran karyawan terhadap kebocoran data menggunakan metode KNN (K-Nearest Neighbors).',
-                    'content' => 'Implementasi penelitian akademik menggunakan Laravel (Backend) dan React Inertia (Frontend).',
-                    'technologies' => ['Laravel', 'React', 'Python', 'Inertia.js'],
-                    'image' => 'https://placehold.co/600x400/png?text=Sikedar',
-                    'project_url' => 'https://zettdev.my.id',
-                    'github_url' => 'https://github.com/asmindev/sikedar-thesis',
+                    'title' => 'Nawacena & Primaraya — Odoo ERP',
+                    'slug' => 'nawacena-primaraya-maintenance-' . $user->id,
+                    'description' => 'Pemeliharaan berkala dan perbaikan bug pada beberapa modul operasional dan pelaporan Odoo 12 untuk menjaga stabilitas sistem logistik dan transaksi harian.',
+                    'detailed_description' => 'Layanan maintenance dan perbaikan pada modul operasional, hak akses, dan laporan di instance Odoo 12 Nawacena & Primaraya.',
+                    'content' => "### Ringkasan Pekerjaan\n\nMenangani **maintenance** berkala pada beberapa modul Odoo 12 milik Nawacena dan Primaraya, mencakup perbaikan bug, penyesuaian hak akses menu/grup, serta pemeliharaan laporan agar operasional harian tetap berjalan lancar.",
+                    'technologies' => ['Odoo', 'Python', 'PostgreSQL'],
+                    'image' => '',
+                    'project_url' => '',
+                    'github_url' => '',
                 ],
             ];
 
-            foreach ($projects as $projData) {
+            foreach ($projects as $index => $projData) {
                 $project = Project::create([
                     'user_id' => $user->id,
                     'title' => $projData['title'],
@@ -346,9 +280,10 @@ class PortfolioSeeder extends Seeder
                     'description' => $projData['description'],
                     'detailed_description' => $projData['detailed_description'] ?? null,
                     'content' => $projData['content'],
-                    'thumbnail' => $projData['image'],
+                    'thumbnail' => $projData['image'] ?: null,
                     'project_url' => $projData['project_url'] ?? '',
                     'github_url' => $projData['github_url'] ?? '',
+                    'order' => $index + 1,
                     'is_featured' => true,
                     'published_at' => Carbon::now(),
                 ]);
@@ -384,40 +319,9 @@ class PortfolioSeeder extends Seeder
                 ]);
             }
 
-            // 9. Blog Posts (Generic for now to fill space)
-            BlogPost::factory()
-                ->count(3)
-                ->for($user)
-                ->create()
-                ->each(function ($post) use ($categories) {
-                    $post->categories()->attach($categories->random(1));
-                });
-
-            // 10. Testimonials (Generic)
-            Testimonial::factory()->count(3)->create(['user_id' => $user->id]);
-
-            // 11. Certificates
+            // 9. Clear placeholder/dummy blog posts, testimonials, and target certificates
+            BlogPost::where('user_id', $user->id)->delete();
+            Testimonial::where('user_id', $user->id)->delete();
             Certificate::where('user_id', $user->id)->delete();
-            Certificate::create([
-                'user_id' => $user->id,
-                'title' => 'Sertifikasi Fungsional Odoo 17 (Target)',
-                'issuer' => 'Odoo S.A.',
-                'issue_date' => '2026-01-01',
-                'credential_url' => 'https://odoo.com',
-            ]);
-            Certificate::create([
-                'user_id' => $user->id,
-                'title' => 'Sertifikasi Teknis Odoo 17 (Target)',
-                'issuer' => 'Odoo S.A.',
-                'issue_date' => '2026-01-01',
-                'credential_url' => 'https://odoo.com',
-            ]);
-            Certificate::create([
-                'user_id' => $user->id,
-                'title' => 'AWS Certified Cloud Practitioner (Target)',
-                'issuer' => 'Amazon Web Services',
-                'issue_date' => '2026-01-01',
-                'credential_url' => 'https://aws.amazon.com',
-        ]);
     }
 }

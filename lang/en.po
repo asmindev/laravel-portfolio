@@ -1,0 +1,275 @@
+# English Translations for Asmin Portfolio
+msgid ""
+msgstr ""
+"Project-Id-Version: laravel-portfolio\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Navigation
+msgid "nav.about"
+msgstr "About"
+
+msgid "nav.experience"
+msgstr "Experience"
+
+msgid "nav.skills"
+msgstr "Skills"
+
+msgid "nav.projects"
+msgstr "Projects"
+
+msgid "nav.contact"
+msgstr "Contact"
+
+# Hero
+msgid "hero.badge"
+msgstr "Odoo Developer & Fullstack Engineer"
+
+msgid "hero.title"
+msgstr "Building clean, reliable business systems and web applications."
+
+msgid "hero.subtitle"
+msgstr "I'm Asmin, a software engineer based in Kendari, Indonesia. I specialize in Odoo ERP customization at Technoindo and build fullstack web and mobile apps with Laravel, React, and Flutter."
+
+msgid "hero.cta_contact"
+msgstr "Get in Touch"
+
+msgid "hero.cta_projects"
+msgstr "View Projects"
+
+msgid "hero.cta_resume"
+msgstr "Resume"
+
+# About
+msgid "about.heading"
+msgstr "About"
+
+msgid "about.p1"
+msgstr "I focus on translating complex business workflows into structured, maintainable software. At Technoindo, I work directly with clients across retail, maritime, logistics, and distribution to implement and customize Odoo ERP."
+
+msgid "about.p2"
+msgstr "Outside of ERP systems, I build fullstack web applications with Laravel, React, and TypeScript, along with mobile apps in Flutter—handling everything from database architecture and APIs to clean, practical user interfaces."
+
+msgid "about.location_label"
+msgstr "Location"
+
+msgid "about.location_value"
+msgstr "Kendari, Indonesia"
+
+msgid "about.role_label"
+msgstr "Current Role"
+
+msgid "about.role_value"
+msgstr "Odoo Developer at Technoindo"
+
+msgid "about.education_label"
+msgstr "Education"
+
+msgid "about.education_value"
+msgstr "B.Eng. in Informatics, Halu Oleo Univ."
+
+msgid "about.availability_label"
+msgstr "Availability"
+
+msgid "about.availability_value"
+msgstr "Open for collaborations & projects"
+
+# Experience & Education
+msgid "exp.heading"
+msgstr "Experience"
+
+msgid "exp.present"
+msgstr "Present"
+
+msgid "exp.1.position"
+msgstr "Odoo Developer"
+
+msgid "exp.1.company"
+msgstr "Technoindo"
+
+msgid "exp.1.type"
+msgstr "Full-time"
+
+msgid "exp.1.summary"
+msgstr ""
+"Led end-to-end Odoo ERP implementation and customization for 4–6 concurrent clients in retail, maritime, and distribution.\n"
+"Customized Odoo 17 modules (POS, Sales, Purchase, Inventory, Accounting) and built 15+ tailored QWeb reports.\n"
+"Integrated Odoo with Laravel via REST APIs for real-time stock opname, replacing manual spreadsheet workflows."
+
+msgid "exp.2.position"
+msgstr "Fullstack Web Developer"
+
+msgid "exp.2.company"
+msgstr "Technoindo (Contract)"
+
+msgid "exp.2.type"
+msgstr "Contract"
+
+msgid "exp.2.summary"
+msgstr ""
+"Architected and delivered a Phinisi vessel operations platform with Laravel 12 and React from database design to production in 30 days.\n"
+"Designed a straightforward interface so non-technical operations staff could adopt the system immediately."
+
+msgid "exp.3.position"
+msgstr "Freelance Web Developer"
+
+msgid "exp.3.company"
+msgstr "Independent Projects"
+
+msgid "exp.3.type"
+msgstr "Freelance"
+
+msgid "exp.3.summary"
+msgstr ""
+"Built a Laravel 12 Point of Sale (POS) and inventory management system for a building materials retailer.\n"
+"Supported hundreds of active SKUs, daily sales transactions, and real-time stock tracking."
+
+msgid "edu.heading"
+msgstr "Education"
+
+msgid "edu.1.degree"
+msgstr "Bachelor of Engineering in Informatics (S.T)"
+
+msgid "edu.1.desc"
+msgstr "Software Engineering track (GPA 3.67). Thesis: Distribution route optimization using Genetic Algorithms with Flutter, Flask, and Laravel."
+
+msgid "edu.2.degree"
+msgstr "Vocational High School — Audio Video Engineering"
+
+msgid "edu.2.desc"
+msgstr "Focused on electronics, circuit design, and audio-video systems."
+
+# Skills
+msgid "skills.heading"
+msgstr "Skills & Tech Stack"
+
+msgid "skills.subtitle"
+msgstr "Tools and technologies I use regularly in production."
+
+msgid "skills.cat.erp"
+msgstr "ERP & Odoo"
+
+msgid "skills.cat.backend"
+msgstr "Backend & API"
+
+msgid "skills.cat.frontend"
+msgstr "Frontend & Mobile"
+
+msgid "skills.cat.infra"
+msgstr "Database & Infrastructure"
+
+# Projects
+msgid "projects.heading"
+msgstr "Selected Projects"
+
+msgid "projects.subtitle"
+msgstr "A selection of ERP implementations, web platforms, and mobile apps I have built."
+
+msgid "projects.view_all"
+msgstr "View all projects"
+
+msgid "projects.detail"
+msgstr "Details"
+
+msgid "projects.back"
+msgstr "Back to all projects"
+
+msgid "projects.back_home"
+msgstr "Back to home"
+
+msgid "projects.live"
+msgstr "Live Site"
+
+msgid "projects.source"
+msgstr "Source Code"
+
+msgid "projects.all_title"
+msgstr "All Projects"
+
+msgid "projects.all_subtitle"
+msgstr "A complete archive of Odoo ERP implementations, fullstack web apps, and mobile projects."
+
+msgid "projects.filter_all"
+msgstr "All"
+
+msgid "projects.filter_erp"
+msgstr "ERP & Odoo"
+
+msgid "projects.filter_web"
+msgstr "Web & Mobile"
+
+msgid "projects.empty"
+msgstr "No projects found in this category."
+
+msgid "projects.overview"
+msgstr "Overview"
+
+msgid "projects.tech_stack"
+msgstr "Tech Stack"
+
+msgid "projects.timeline"
+msgstr "Timeline"
+
+# Project Specific Translations
+msgid "project.karya-jaya-retail-pos.title"
+msgstr "Karya Jaya — Retail & POS ERP"
+
+msgid "project.karya-jaya-retail-pos.description"
+msgstr "Deep customization across nearly all core Odoo 10 modules and reports for a multi-branch building-materials supermarket, including promo engines, a dedicated employee stock opname web app, and performance tuning."
+
+msgid "project.tulus-abadi-sukses-erp.title"
+msgstr "Tulus Abadi Sukses — Multi-Company ERP"
+
+msgid "project.tulus-abadi-sukses-erp.description"
+msgstr "Multi-company Odoo 10 retail and distribution implementation (mirroring Karya Jaya's custom ecosystem), including database indexing optimizations to accelerate heavy operational queries and reporting."
+
+msgid "project.colorado-anugrah-bestari-erp.title"
+msgstr "Colorado Anugrah Bestari — Mining ERP"
+
+msgid "project.colorado-anugrah-bestari-erp.description"
+msgstr "Odoo 17 mining ERP focused on upstream operations from mining production to inventory, featuring mobile REST APIs, a mining KPI dashboard, field-aligned HSE & P2H modules, and analytic accounting with a shared COA."
+
+msgid "project.simrs-pelita-ibu.title"
+msgstr "SIMRS Pelita Ibu"
+
+msgid "project.simrs-pelita-ibu.description"
+msgstr "Full-featured hospital information system built with Laravel, Inertia, and React covering patient registration & queues, inpatient bed management, electronic medical records (EMR), pharmacy stock, billing & guarantors, and break-glass RBAC auditing."
+
+msgid "project.fadhil-indokreatif-erp.title"
+msgstr "Fadhil Indokreatif — Manufacturing ERP"
+
+msgid "project.fadhil-indokreatif-erp.description"
+msgstr "Multi-company Odoo 17 system for printing and construction (billboards, signage, etc.), focused on customizing Sales Orders and Manufacturing (MRP) to mirror field workflows while keeping inventory tracking clear."
+
+msgid "project.safinah-enterprise-erp.title"
+msgstr "Safinah — Expense & Invoice ERP"
+
+msgid "project.safinah-enterprise-erp.description"
+msgstr "Odoo 12 customization centered on employee reimbursement via Expenses linked directly to Invoices, aligning approval and accounting flows with field office SOPs."
+
+msgid "project.laravel-campus-repository.title"
+msgstr "Laravel Campus Repository"
+
+msgid "project.laravel-campus-repository.description"
+msgstr "University academic repository built with Laravel, Inertia, and React supporting Student, Lecturer, and Admin roles, chapter-based uploads, review queues, public search, and controlled document streaming."
+
+msgid "project.nawacena-primaraya-maintenance.title"
+msgstr "Nawacena & Primaraya — Odoo ERP"
+
+msgid "project.nawacena-primaraya-maintenance.description"
+msgstr "Ongoing maintenance and bug resolution across operational and reporting modules in Odoo 12 to keep daily logistics and financial workflows stable."
+
+# Contact & Footer
+msgid "contact.heading"
+msgstr "Let's Work Together"
+
+msgid "contact.subtitle"
+msgstr "Open to discussing Odoo ERP projects, fullstack web development, or full-time engineering roles."
+
+msgid "contact.email_cta"
+msgstr "Send an Email"
+
+msgid "footer.built_with"
+msgstr "Built with Laravel, Inertia.js, and React."

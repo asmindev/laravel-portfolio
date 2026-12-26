@@ -2,23 +2,28 @@ import '../css/app.css';
 
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Toaster } from 'sonner';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Asmin';
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.tsx')),
     setup({ el, App, props }) {
-        const root = createRoot(el);
-
-        root.render(
+        const app = (
             <>
                 <Toaster />
                 <App {...props} />
-            </>,
+            </>
         );
+
+        if (el.hasChildNodes()) {
+            hydrateRoot(el, app);
+            return;
+        }
+
+        createRoot(el).render(app);
     },
     progress: {
         color: '#4B5563',

@@ -1,5 +1,4 @@
-/* Import Outstanding Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
 
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -10,49 +9,9 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --font-serif: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
-    --font-heading: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-
-    --animate-gradient: gradient 8s linear infinite;
-    --animate-blob: blob 7s infinite;
-    --animate-scroll: scroll 20s linear infinite;
-
-    @keyframes gradient {
-        0% {
-            background-position: 0% 50%;
-        }
-        50% {
-            background-position: 100% 50%;
-        }
-        100% {
-            background-position: 0% 50%;
-        }
-    }
-
-    @keyframes blob {
-        0% {
-            transform: translate(0px, 0px) scale(1);
-        }
-        33% {
-            transform: translate(30px, -50px) scale(1.1);
-        }
-        66% {
-            transform: translate(-20px, 20px) scale(0.9);
-        }
-        100% {
-            transform: translate(0px, 0px) scale(1);
-        }
-    }
-
-    @keyframes scroll {
-        0% {
-            transform: translateX(0);
-        }
-        100% {
-            transform: translateX(-50%);
-        }
-    }
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @theme inline {
@@ -61,7 +20,6 @@
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) + 4px);
 
-    /* Map Shadcn Colors */
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
@@ -94,117 +52,84 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
-
-    /* Luxury Olive & Gold Tokens */
-    --color-olive: var(--olive);
-    --color-olive-light: var(--olive-light);
-    --color-olive-dark: var(--olive-dark);
-    --color-gold: var(--gold);
-    --color-gold-light: var(--gold-light);
 }
 
 :root {
-    /* Base Shadcn Variables - Ultra-clean Alabaster White with Olive & Gold */
     --radius: 0.5rem;
-    --background: #FAF9F5;
-    --foreground: #181916;
-    --card: #FFFFFF;
-    --card-foreground: #181916;
-    --popover: #FFFFFF;
-    --popover-foreground: #181916;
-    --primary: #384633;
-    --primary-foreground: #FAF9F5;
-    --secondary: #F2F0E8;
-    --secondary-foreground: #181916;
-    --muted: #F3F1EA;
-    --muted-foreground: #717368;
-    --accent: #F0EDE4;
-    --accent-foreground: #181916;
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: #FFFFFF;
-    --border: rgba(24, 25, 22, 0.09);
-    --input: rgba(24, 25, 22, 0.14);
-    --ring: #384633;
+    --background: #ffffff;
+    --foreground: #171717;
+    --card: #ffffff;
+    --card-foreground: #171717;
+    --popover: #ffffff;
+    --popover-foreground: #171717;
+    --primary: #171717;
+    --primary-foreground: #ffffff;
+    --secondary: #f5f5f5;
+    --secondary-foreground: #171717;
+    --muted: #f5f5f5;
+    --muted-foreground: #737373;
+    --accent: #f5f5f5;
+    --accent-foreground: #171717;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --border: #ecece9;
+    --input: #ecece9;
+    --ring: #171717;
 
-    /* Luxury Accents */
-    --olive: #41533B;
-    --olive-light: #5A7052;
-    --olive-dark: #2A3626;
-    --gold: #A68553;
-    --gold-light: #C2A170;
-
-    --chart-1: #41533B;
-    --chart-2: #A68553;
-    --chart-3: #5A7052;
-    --chart-4: #8C7043;
-    --chart-5: #2A3626;
-    --sidebar: #FAF9F5;
-    --sidebar-foreground: #181916;
-    --sidebar-primary: #384633;
-    --sidebar-primary-foreground: #FAF9F5;
-    --sidebar-accent: #F0EDE4;
-    --sidebar-accent-foreground: #181916;
-    --sidebar-border: rgba(24, 25, 22, 0.09);
-    --sidebar-ring: #384633;
+    --chart-1: #171717;
+    --chart-2: #525252;
+    --chart-3: #737373;
+    --chart-4: #a3a3a3;
+    --chart-5: #d4d4d4;
+    --sidebar: #fafafa;
+    --sidebar-foreground: #171717;
+    --sidebar-primary: #171717;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f5f5f5;
+    --sidebar-accent-foreground: #171717;
+    --sidebar-border: #e5e5e5;
+    --sidebar-ring: #171717;
 }
 
 .dark {
-    /* Shadcn Dark Mode Variables - Deep Obsidian Charcoal with Muted Gold & Olive */
-    --background: #0D0F0C;
-    --foreground: #F5F5F0;
-    --card: #131612;
-    --card-foreground: #F5F5F0;
-    --popover: #131612;
-    --popover-foreground: #F5F5F0;
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --card: #121212;
+    --card-foreground: #ededed;
+    --popover: #121212;
+    --popover-foreground: #ededed;
+    --primary: #ededed;
+    --primary-foreground: #0a0a0a;
+    --secondary: #171717;
+    --secondary-foreground: #ededed;
+    --muted: #171717;
+    --muted-foreground: #888888;
+    --accent: #1a1a1a;
+    --accent-foreground: #ededed;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --border: #222222;
+    --input: #222222;
+    --ring: #ededed;
 
-    --primary: #8EA985;
-    --primary-foreground: #0D0F0C;
-
-    --secondary: #191D17;
-    --secondary-foreground: #F5F5F0;
-    --muted: #181B16;
-    --muted-foreground: #8C9184;
-    --accent: #1C211A;
-    --accent-foreground: #F5F5F0;
-    --destructive: oklch(0.704 0.191 22.216);
-    --destructive-foreground: #F5F5F0;
-    --border: rgba(245, 245, 240, 0.09);
-    --input: rgba(245, 245, 240, 0.14);
-    --ring: #8EA985;
-
-    /* Luxury Accents Dark */
-    --olive: #8EA985;
-    --olive-light: #A5C09B;
-    --olive-dark: #637B5C;
-    --gold: #D8BD96;
-    --gold-light: #E8D3B3;
-
-    --chart-1: #8EA985;
-    --chart-2: #D8BD96;
-    --chart-3: #A5C09B;
-    --chart-4: #BCA075;
-    --chart-5: #637B5C;
-    --sidebar: #10130F;
-    --sidebar-foreground: #F5F5F0;
-    --sidebar-primary: #8EA985;
-    --sidebar-primary-foreground: #0D0F0C;
-    --sidebar-accent: #1C211A;
-    --sidebar-accent-foreground: #F5F5F0;
-    --sidebar-border: rgba(245, 245, 240, 0.09);
-    --sidebar-ring: #8EA985;
+    --chart-1: #ededed;
+    --chart-2: #a3a3a3;
+    --chart-3: #737373;
+    --chart-4: #525252;
+    --chart-5: #333333;
+    --sidebar: #0a0a0a;
+    --sidebar-foreground: #ededed;
+    --sidebar-primary: #ededed;
+    --sidebar-primary-foreground: #0a0a0a;
+    --sidebar-accent: #171717;
+    --sidebar-accent-foreground: #ededed;
+    --sidebar-border: #222222;
+    --sidebar-ring: #ededed;
 }
 
-/* GLOBAL NOISE UTILITY */
-.noise-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 9999; /* Ensure it's on top */
-    opacity: 0.07;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+html {
+    scroll-behavior: smooth;
+    @apply bg-background;
 }
 
 @layer base {
@@ -213,7 +138,7 @@
     }
 
     body {
-        @apply bg-background font-sans text-foreground antialiased selection:bg-primary selection:text-primary-foreground;
+        @apply bg-background font-sans text-[15px] leading-relaxed text-foreground antialiased selection:bg-foreground selection:text-background;
     }
 
     h1,
@@ -222,31 +147,6 @@
     h4,
     h5,
     h6 {
-        @apply font-heading;
+        @apply font-sans tracking-[-0.02em];
     }
-}
-
-/* View Transitions styling for smooth circular theme toggle */
-html {
-    view-transition-name: root;
-    @apply bg-background;
-}
-
-::view-transition-image-pair(root) {
-    isolation: isolate;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-    z-index: 1;
-}
-
-::view-transition-new(root) {
-    z-index: 9999;
-    clip-path: circle(0px at 50% 50%);
 }

@@ -1,126 +1,122 @@
-import { Experience as ExperienceType } from '../types';
+import { useTranslation } from '@/hooks/use-translation';
+import { Education, Experience as ExperienceType } from '../types';
 
 interface ExperienceProps {
     experiences: ExperienceType[];
+    educations: Education[];
 }
 
-function parseExperienceDescription(description: string | null) {
-    if (!description) return { intro: '', points: [] };
+export function Experience({ experiences = [], educations = [] }: ExperienceProps) {
+    const { t, locale } = useTranslation();
 
-    // Split by newlines, trim, and filter out empty lines
-    const lines = description
-        .split('\n')
-        .map((l) => l.trim())
-        .filter(Boolean);
-
-    const intro: string[] = [];
-    const points: string[] = [];
-
-    for (const line of lines) {
-        if (line.startsWith('•') || line.startsWith('-') || line.startsWith('*')) {
-            const cleaned = line.replace(/^[•\-\*]\s*/u, '').trim();
-            if (cleaned) points.push(cleaned);
-        } else {
-            intro.push(line);
-        }
-    }
-
-    return {
-        intro: intro.join(' '),
-        points,
-    };
-}
-
-export function Experience({ experiences = [] }: ExperienceProps) {
-    if (!experiences || experiences.length === 0) return null;
-
-    const fmt = (d: string | null) => {
-        if (!d) return 'Sekarang';
-        return new Date(d).toLocaleDateString('id-ID', { month: 'short', year: 'numeric' });
+    const formatDate = (date: string | null, isCurrent?: boolean) => {
+        if (isCurrent || !date) return t('exp.present', 'Sekarang');
+        return new Date(date).toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-US', {
+            month: 'short',
+            year: 'numeric',
+        });
     };
 
     return (
-        <section id="experience" className="py-20 sm:py-28 md:py-36 border-t border-border">
-            <div className="max-w-5xl mx-auto px-5 sm:px-8">
-                {/* Section Header */}
-                <div className="pb-10 sm:pb-14 border-b border-border">
-                    <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest block mb-2">
-                        Kerja
-                    </span>
-                    <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground">
-                        Pengalaman
-                    </h2>
-                </div>
+        <section id="experience" className="scroll-mt-16 border-t border-border/80 py-14 md:py-20">
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {t('exp.heading', 'Pengalaman Kerja')}
+            </h2>
 
-                {/* Experience List */}
-                <div className="divide-y divide-border/40">
-                    {experiences.map((exp, i) => {
-                        const start = fmt(exp.start_date);
-                        const end = exp.is_current ? 'Sekarang' : fmt(exp.end_date);
-                        const parsed = parseExperienceDescription(exp.description);
+            <div className="mt-8 space-y-8 border-l border-border/80 pl-6">
+                {experiences.map((exp, idx) => {
+                    const n = idx + 1;
+                    const position = t(`exp.${n}.position`, exp.position);
+                    const company = t(`exp.${n}.company`, exp.company_name);
+                    const type = t(`exp.${n}.type`, exp.employment_type || '');
+                    const summary = t(`exp.${n}.summary`, exp.description || '');
+                    const bullets = summary
+                        .split('\n')
+                        .map((line) => line.replace(/^[•\-]\s*/, '').trim())
+                        .filter(Boolean);
 
-                        return (
-                            <div
-                                key={exp.id || i}
-                                className="py-10 sm:py-14 first:pt-8 last:pb-0 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-12"
-                            >
-                                {/* Left Column: Date & Organization (Responsive) */}
-                                <div className="sm:w-56 shrink-0">
-                                    <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
+                    return (
+                        <div key={exp.id} className="relative">
+                            <span
+                                aria-hidden="true"
+                                className={`absolute top-1.5 -left-[29px] h-2.5 w-2.5 rounded-full border-2 border-background ${
+                                    exp.is_current ? 'bg-foreground' : 'bg-border'
+                                }`}
+                            />
+
+                            <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                                <h3 className="text-base font-semibold text-foreground">
+                                    {position} ·{' '}
+                                    <span className="font-normal text-muted-foreground">{company}</span>
+                                </h3>
+                                <span className="font-mono text-xs text-muted-foreground">
+                                    {formatDate(exp.start_date)} —{' '}
+                                    {formatDate(exp.end_date, exp.is_current)}
+                                </span>
+                            </div>
+
+                            {(type || exp.location) && (
+                                <p className="mt-0.5 text-xs text-muted-foreground/80">
+                                    {[type, exp.location].filter(Boolean).join(' · ')}
+                                </p>
+                            )}
+
+                            {bullets.length > 0 && (
+                                <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+                                    {bullets.map((line, lineIdx) => (
+                                        <li key={lineIdx} className="flex gap-2.5">
+                                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted-foreground/50" />
+                                            <span>{line}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    );
+                })}
+            </div>
+
+            {educations.length > 0 && (
+                <div className="mt-14 border-t border-border/60 pt-10">
+                    <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                        {t('edu.heading', 'Pendidikan')}
+                    </h3>
+
+                    <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                        {educations.map((edu, idx) => {
+                            const n = idx + 1;
+                            const degree = t(`edu.${n}.degree`, edu.degree);
+                            const desc = t(`edu.${n}.desc`, edu.description || '');
+
+                            return (
+                                <div
+                                    key={edu.id}
+                                    className="rounded-xl border border-border/70 bg-card p-5"
+                                >
+                                    <div className="flex items-center justify-between font-mono text-xs text-muted-foreground">
                                         <span>
-                                            {start} &mdash; {end}
+                                            {new Date(edu.start_date).getFullYear()} —{' '}
+                                            {edu.end_date
+                                                ? new Date(edu.end_date).getFullYear()
+                                                : t('exp.present', 'Sekarang')}
                                         </span>
-                                        {exp.is_current && (
-                                            <span className="text-olive dark:text-olive-light font-medium">
-                                                [Aktif]
-                                            </span>
-                                        )}
+                                        {edu.gpa && <span>GPA {edu.gpa}</span>}
                                     </div>
-                                    <span className="text-sm font-medium text-foreground block mt-1.5">
-                                        {exp.company_name}
-                                    </span>
-                                    {exp.location && (
-                                        <span className="text-xs text-muted-foreground block mt-0.5">
-                                            {exp.location}
-                                        </span>
-                                    )}
-                                </div>
-
-                                {/* Right Column: Position & Clean Hanging Points */}
-                                <div className="flex-1 min-w-0">
-                                    <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-normal leading-snug">
-                                        {exp.position}
-                                    </h3>
-
-                                    {parsed.intro && (
-                                        <p className="mt-3 text-sm text-foreground/80 font-light leading-relaxed">
-                                            {parsed.intro}
+                                    <h4 className="mt-2 text-sm font-semibold text-foreground">
+                                        {edu.institution}
+                                    </h4>
+                                    <p className="text-sm text-muted-foreground">{degree}</p>
+                                    {desc && (
+                                        <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground/90">
+                                            {desc}
                                         </p>
                                     )}
-
-                                    {parsed.points.length > 0 && (
-                                        <ul className="mt-4 space-y-3 text-[13.5px] sm:text-sm text-muted-foreground font-light leading-relaxed">
-                                            {parsed.points.map((point, idx) => (
-                                                <li key={idx} className="flex items-start gap-3">
-                                                    <span
-                                                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-olive dark:bg-olive-light"
-                                                        aria-hidden="true"
-                                                    />
-                                                    <span className="flex-1 leading-relaxed">
-                                                        {point}
-                                                    </span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
                                 </div>
-                            </div>
-                        );
-                    })}
+                            );
+                        })}
+                    </div>
                 </div>
-            </div>
+            )}
         </section>
     );
 }
-
-export const ExperienceSection = Experience;
