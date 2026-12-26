@@ -84,7 +84,7 @@ msgid "exp.present"
 msgstr "Sekarang"
 
 msgid "exp.1.position"
-msgstr "Odoo Developer"
+msgstr "Software Engineer"
 
 msgid "exp.1.company"
 msgstr "Technoindo"

@@ -106,7 +106,7 @@ class PortfolioSeeder extends Seeder
             Experience::create([
                 'user_id' => $user->id,
                 'company_name' => 'Technoindo',
-                'position' => 'Odoo Developer',
+                'position' => 'Software Engineer',
                 'location' => 'Kendari, Sulawesi Tenggara',
                 'employment_type' => 'Purna Waktu',
                 'start_date' => '2024-09-01',

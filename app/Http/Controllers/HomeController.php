@@ -28,7 +28,7 @@ class HomeController extends Controller
         }
 
         $skills = Skill::where('user_id', $user->id)->orderBy('order')->get();
-        $experiences = Experience::where('user_id', $user->id)->orderBy('start_date', 'desc')->get();
+        $experiences = Experience::where('user_id', $user->id)->orderBy('order')->get();
         $educations = Education::where('user_id', $user->id)->orderBy('start_date', 'desc')->get();
         $certificates = Certificate::where('user_id', $user->id)->orderBy('issue_date', 'desc')->get();
         $socialLinks = SocialLink::where('user_id', $user->id)->orderBy('order')->get();
